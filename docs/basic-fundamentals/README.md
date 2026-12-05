@@ -235,7 +235,7 @@ flowchart LR
 The exact responsibilities are:
 
 1. `docker compose up -d` starts PostgreSQL, Redis, and RabbitMQ.
-2. `dotnet run` starts the API. The HTTP development profile listens on `http://localhost:5266`; the HTTPS profile also uses `https://localhost:7026`.
+2. `dotnet run --project api/src/FinanceManager.Api/FinanceManager.Api.csproj` starts the API. The HTTP development profile listens on `http://localhost:5266`; the HTTPS profile also uses `https://localhost:7026`.
 3. `pnpm run dev` in `client` starts Vite, normally on `http://localhost:5173`.
 4. The browser downloads the Vue application from Vite.
 5. Frontend calls to `/api/*` return to Vite.
@@ -251,7 +251,7 @@ When a user creates a transaction:
 2. Vite locally, or Nginx in production, forwards it as `POST /transaction`.
 3. ASP.NET selects `CreateTransactionController` from the HTTP method and path.
 4. Request validation rejects invalid data with a `400` response.
-5. The transaction service stores valid data in PostgreSQL.
+5. The create-transaction Application use case applies duplicate and domain rules, then an Infrastructure repository stores valid data in PostgreSQL.
 6. The API returns the created transaction with `201 Created`.
 7. The frontend parses the JSON and refreshes the visible state.
 
@@ -265,7 +265,7 @@ This separation is important: the frontend owns presentation, the backend owns v
 - Frontend data-access architecture: `docs/client/data-access-pattern.md`
 - Local development proxy: `client/vite.config.ts`
 - Backend startup and service connections: `api/Program.cs`
-- Backend routes: `api/Controllers`
+- Backend routes: `api/src/FinanceManager.Api/Controllers`
 - Local API ports: `api/Properties/launchSettings.json`
 - Local infrastructure and published ports: `docker-compose.yml`
 - Detailed asynchronous import flow: `docs/features/file-processing.md`

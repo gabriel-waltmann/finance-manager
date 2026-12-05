@@ -59,9 +59,8 @@ Deleting a person does not delete an existing assignment. Normal transaction que
 
 ## Code map
 
-- Controllers: `api/Controllers/Person`
-- Service: `api/Services/Person/PersonService.cs`
-- Model: `api/Models/Person/PersonModel.cs`
-- Requests: `api/Requests/Person`
-- Validators: `api/Validators/Person`
-- Assignments: `api/Controllers/TransactionPerson` and `api/Services/TransactionPerson`
+- Controllers: `api/src/FinanceManager.Api/Controllers/Person`
+- Legacy service: `api/src/FinanceManager.Api/Services/Person/PersonService.cs`
+- Persistence model: `api/src/FinanceManager.Infrastructure/Models/Person/PersonModel.cs`
+- Requests and validators: the matching folders in `api/src/FinanceManager.Api`
+- Assignments: API controllers plus Application handlers under `TransactionPersons`

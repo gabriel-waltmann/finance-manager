@@ -2,10 +2,15 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0
 
 WORKDIR /app
 
-COPY api.csproj ./
-RUN dotnet restore
+COPY src/FinanceManager.Domain/FinanceManager.Domain.csproj src/FinanceManager.Domain/
+COPY src/FinanceManager.Application/FinanceManager.Application.csproj src/FinanceManager.Application/
+COPY src/FinanceManager.Infrastructure/FinanceManager.Infrastructure.csproj src/FinanceManager.Infrastructure/
+COPY src/FinanceManager.Api/FinanceManager.Api.csproj src/FinanceManager.Api/
+RUN dotnet restore src/FinanceManager.Api/FinanceManager.Api.csproj
 
 COPY . ./
+
+WORKDIR /app/src/FinanceManager.Api
 
 EXPOSE 5266
 

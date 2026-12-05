@@ -1,6 +1,6 @@
 # API request validation
 
-The API validates all user-controlled route, query, body, and multipart form inputs before a controller action runs. Validation rules live in the dedicated `api/Validators` layer and use FluentValidation.
+The API validates all user-controlled route, query, body, and multipart form inputs before a controller action runs. Validation rules live in the API project under `api/src/FinanceManager.Api/Validators` and use FluentValidation.
 
 String inputs are normalized immediately after request models are bound and before FluentValidation runs. Normalization uses Unicode NFC and trims outer whitespace. Blank optional strings become `null`; email addresses, sort order, and import status are lowercased invariantly. Internal whitespace and punctuation are preserved.
 
@@ -8,7 +8,7 @@ String inputs are normalized immediately after request models are bound and befo
 
 `Program.cs` registers every validator in the assembly containing `ValidatorAssemblyMarker` and installs the request-normalization MVC filter. MVC first binds route, query, body, and form values; the ordered filter then normalizes bound request objects, runs their FluentValidation validators, and adds failures to model state before controller execution. Binding errors and validation failures are returned through `ValidationProblemDetailsFactory`.
 
-Route IDs and standalone query flags use request models from `api/Requests/Common`:
+Route IDs and standalone query flags use request models from `api/src/FinanceManager.Api/Requests/Common`:
 
 - `RouteIdRequest` binds an endpoint's `{id}` value as a `Guid` and rejects an empty GUID.
 - `WithDeletedRequest` binds `withDeleted` as a boolean. ASP.NET Core rejects values that cannot be converted to `true` or `false`.
@@ -60,22 +60,22 @@ The web client reads the first field-level error from `errors`, then falls back 
 
 ## Adding validation for a request
 
-1. Add or update the request model under `api/Requests` and use typed auto-properties wherever model binding can validate the wire value.
+1. Add or update the request model under `api/src/FinanceManager.Api/Requests` and use typed auto-properties wherever model binding can validate the wire value.
 2. If it has writable string properties, add a typed `RequestNormalizer<TRequest>` in the matching normalization domain folder. Assembly discovery registers it automatically, and the architecture test fails when a string-bearing request is missing or duplicates a policy.
-3. Add an `AbstractValidator<TRequest>` under the matching `api/Validators` domain directory.
+3. Add an `AbstractValidator<TRequest>` under the matching API `Validators` domain directory.
 4. Keep syntactic and cross-field request rules in the validator. Keep database lookups, uniqueness, permissions, and other service-level domain checks out of the validator.
 5. Accept the request model from the appropriate controller source with `[FromRoute]`, `[FromQuery]`, `[FromBody]`, or `[FromForm]`. Validator discovery and the global filter require no controller changes.
-6. Add normalization boundaries and invalid-input coverage under `api.Tests/Validators`. For changes to the HTTP contract, also add a case to the isolated validation pipeline tests.
+6. Add normalization boundaries and invalid-input coverage under `api/tests/FinanceManager.Tests/Validators`. For changes to the HTTP contract, also add a case to the isolated validation pipeline tests.
 
 Run the validation suite with:
 
 ```shell
-dotnet test api.Tests/api.Tests.csproj
+dotnet test api/tests/FinanceManager.Tests/FinanceManager.Tests.csproj
 ```
 
 Build both applications with:
 
 ```shell
-dotnet build api/api.csproj
+dotnet build api/FinanceManager.sln
 pnpm --dir client run build
 ```

@@ -130,11 +130,11 @@ The broadcaster is in-memory and process-local. With multiple API instances, an 
 
 ## Code map
 
-- Upload endpoint: `api/Controllers/Transaction/UploadTransactionController.cs`
-- Import list and SSE endpoints: `api/Controllers/Transaction/ListTransactionImportController.cs` and `StreamTransactionImportController.cs`
-- File persistence: `api/Models/File` and `api/Services/File`
-- Processing state: `api/Models/FileProcessing` and `api/Services/FileProcessing`
-- RabbitMQ publisher and worker: `api/Services/Job`
-- Import provenance: `api/Models/TransactionImport` and `api/Services/TransactionImport`
+- Upload endpoint: `api/src/FinanceManager.Api/Controllers/Transaction/UploadTransactionController.cs`
+- Import list and SSE endpoints: the matching transaction controllers in `FinanceManager.Api`
+- File persistence: Infrastructure `Models/File` plus API `Services/File`
+- Processing state: Infrastructure `Models/FileProcessing` plus API `Services/FileProcessing`
+- RabbitMQ publisher and worker: `api/src/FinanceManager.Api/Services/Job`
+- Import provenance: Infrastructure `Models/TransactionImport` plus API `Services/TransactionImport`
 - Client API and status stream: `client/src/controllers/TransactionController.ts` and `client/src/queries/TransactionImportQueries.ts`
 - Client imports view: `client/src/views/imports/`

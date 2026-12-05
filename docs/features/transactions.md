@@ -16,7 +16,7 @@ A transaction is a dated financial entry with a title and a signed decimal amoun
 | `updated_at` | UTC time of the latest update, when applicable. |
 | `deleted_at` | UTC soft-deletion time; `null` means the transaction is active. |
 
-The API treats an active row with the same `date`, `title`, and `amount` as a duplicate. `TransactionService.Create` throws `ExistsTransactionException`, and the create controller returns `409`. Imported duplicates are skipped instead of failing the entire file.
+The API treats an active row with the same `date`, `title`, and `amount` as a duplicate. `CreateTransactionHandler` returns the existing conflict outcome, and the create controller returns `409`. Imported duplicates are skipped instead of failing the entire file.
 
 ## API endpoints
 
@@ -100,9 +100,8 @@ The current update implementation looks up a transaction directly by primary key
 
 ## Code map
 
-- Controllers: `api/Controllers/Transaction`
-- Service: `api/Services/Transaction/TransactionService.cs`
-- Model: `api/Models/Transaction/TransactionModel.cs`
-- Requests and list filters: `api/Requests/Transaction`
-- Validators: `api/Validators/Transaction`
-- Responses: `api/Responses/Transaction`
+- Controllers and HTTP mappings: `api/src/FinanceManager.Api/Controllers/Transaction`
+- Use cases and ports: `api/src/FinanceManager.Application/Transactions`
+- Domain entities: `api/src/FinanceManager.Domain/Transactions`
+- EF records and repositories: `api/src/FinanceManager.Infrastructure/Persistence/Transactions` and `Models/Transaction`
+- Requests, validators, and responses: the matching folders in `api/src/FinanceManager.Api`

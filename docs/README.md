@@ -13,6 +13,8 @@
 
 ## Development guides
 
+- [API architecture](./api/architecture.md): Clean Architecture dependency rules, layer responsibilities, request flow, and incremental migration status.
+- [Transaction module architecture](./api/transactions.md): transaction use cases, assignment rules, persistence boundaries, and compatibility guarantees.
 - [Client data-access pattern](./client/data-access-pattern.md): entity, controller, TanStack Query, Vue view, and API middleware boundaries.
 - [Client view and component pattern](./client/view-component-pattern.md): page folders, view controllers, local and global components, and component naming.
 - [API request validation](./api/request-validation.md)
