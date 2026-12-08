@@ -80,7 +80,7 @@ export function useController() {
         {
           component: DataTableTextCell,
           props: {
-            class: 'font-medium text-stone-950',
+            class: 'font-medium text-fg',
             text: item.title,
           },
         },
@@ -88,7 +88,7 @@ export function useController() {
         {
           component: DataTableTextCell,
           props: {
-            class: 'font-semibold text-stone-800',
+            class: 'font-semibold text-fg',
             text: displayAmount(item.totalAmount),
           },
         },

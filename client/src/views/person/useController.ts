@@ -98,7 +98,7 @@ export function useController() {
         {
           component: DataTableTextCell,
           props: {
-            class: 'font-medium text-stone-950',
+            class: 'font-medium text-fg',
             text: person.name,
           },
         },

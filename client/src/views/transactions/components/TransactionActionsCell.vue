@@ -11,7 +11,7 @@ defineEmits<{
   <div class="flex justify-end gap-2">
     <button
       type="button"
-      class="rounded-md p-2 text-stone-600 hover:bg-stone-100 hover:text-stone-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+      class="rounded-md p-2 text-fg-muted hover:bg-surface-muted hover:text-fg focus:outline-none focus:ring-2 focus:ring-accent"
       aria-label="Edit transaction"
       title="Edit transaction"
       @click="$emit('edit')"
@@ -20,7 +20,7 @@ defineEmits<{
     </button>
     <button
       type="button"
-      class="rounded-md p-2 text-stone-600 hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500"
+      class="rounded-md p-2 text-fg-muted hover:bg-danger-soft hover:text-danger-fg focus:outline-none focus:ring-2 focus:ring-danger"
       aria-label="Delete transaction"
       title="Delete transaction"
       @click="$emit('deleteTransaction')"

@@ -175,14 +175,14 @@ export function useController() {
         {
           component: DataTableTextCell,
           props: {
-            class: 'font-medium text-stone-950',
+            class: 'font-medium text-fg',
             text: item.transaction.title,
           },
         },
         {
           component: DataTableTextCell,
           props: {
-            class: 'text-stone-700',
+            class: 'text-fg-muted',
             text: displayAmount(item.transaction.amount),
           },
         },

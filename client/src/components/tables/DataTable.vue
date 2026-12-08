@@ -46,21 +46,21 @@ const showPagination = computed(() =>
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-lg border border-stone-200 bg-white">
-    <div v-if="title" class="border-b border-stone-200 px-4 py-3">
-      <h2 class="text-base font-semibold text-stone-950">{{ title }}</h2>
+  <div class="overflow-hidden rounded-lg border border-line bg-surface">
+    <div v-if="title" class="border-b border-line px-4 py-3">
+      <h2 class="text-base font-semibold text-fg">{{ title }}</h2>
     </div>
 
-    <div v-if="loading" class="px-4 py-12 text-center text-sm text-stone-500" role="status">
+    <div v-if="loading" class="px-4 py-12 text-center text-sm text-fg-subtle" role="status">
       {{ loadingLabel }}
     </div>
 
     <div v-else-if="error && rows.length === 0" class="px-4 py-12 text-center text-sm">
-      <p class="text-rose-700" role="alert">{{ error }}</p>
+      <p class="text-danger-fg" role="alert">{{ error }}</p>
       <button
         v-if="retry"
         type="button"
-        class="mt-4 rounded-md border border-stone-300 bg-white px-3 py-2 font-medium text-stone-700 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        class="mt-4 rounded-md border border-line-strong bg-surface px-3 py-2 font-medium text-fg-muted hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-accent"
         @click="retry"
       >
         {{ retryLabel }}
@@ -70,19 +70,19 @@ const showPagination = computed(() =>
     <template v-else>
       <div
         v-if="error && !loadMoreFailed"
-        class="border-b border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+        class="border-b border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger-fg"
         role="alert"
       >
         {{ error }}
       </div>
 
-      <div v-if="rows.length === 0" class="px-4 py-12 text-center text-sm text-stone-500">
+      <div v-if="rows.length === 0" class="px-4 py-12 text-center text-sm text-fg-subtle">
         {{ emptyLabel }}
       </div>
 
       <div v-else class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
-          <thead class="bg-stone-100 text-xs uppercase text-stone-500">
+        <table class="min-w-full divide-y divide-line text-left text-sm">
+          <thead class="bg-surface-muted text-xs uppercase text-fg-subtle">
             <tr>
               <th
                 v-for="header in headers"
@@ -98,13 +98,13 @@ const showPagination = computed(() =>
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-100">
-            <tr v-for="row in rows" :key="row.key" class="hover:bg-stone-50">
+          <tbody class="divide-y divide-line">
+            <tr v-for="row in rows" :key="row.key" class="hover:bg-canvas">
               <td
                 v-for="(cell, cellIndex) in row.cells"
                 :key="`${row.key}-${headers[cellIndex]?.key ?? cellIndex}`"
                 :class="[
-                  'px-4 py-3 text-stone-600',
+                  'px-4 py-3 text-fg-muted',
                   headers[cellIndex]?.align === 'right' ? 'text-right' : 'text-left',
                   headers[cellIndex]?.class,
                 ]"
@@ -119,21 +119,21 @@ const showPagination = computed(() =>
 
       <div
         v-if="hasSummary"
-        class="flex items-center justify-between border-t border-stone-200 px-4 py-4"
+        class="flex items-center justify-between border-t border-line px-4 py-4"
       >
-        <span class="text-sm font-medium text-stone-600">{{ summaryLabel }}</span>
-        <span class="text-base font-semibold text-stone-950">{{ summaryValue }}</span>
+        <span class="text-sm font-medium text-fg-muted">{{ summaryLabel }}</span>
+        <span class="text-base font-semibold text-fg">{{ summaryValue }}</span>
       </div>
 
       <template v-if="showPagination">
-        <div class="flex items-center justify-between gap-3 border-t border-stone-200 px-4 py-3 text-sm text-stone-600">
+        <div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm text-fg-muted">
           <p>{{ loadProgress }}</p>
           <div class="min-h-9 text-right">
             <p v-if="loadingMore" class="py-2" role="status">Loading more...</p>
             <button
               v-else-if="loadMoreFailed && retryMore"
               type="button"
-              class="rounded-md border border-stone-300 bg-white px-3 py-2 font-medium text-stone-700 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              class="rounded-md border border-line-strong bg-surface px-3 py-2 font-medium text-fg-muted hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-accent"
               @click="retryMore"
             >
               {{ retryMoreLabel }}

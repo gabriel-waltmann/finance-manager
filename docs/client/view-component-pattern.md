@@ -139,6 +139,19 @@ The specific name describes the component's purpose or variant. The general comp
 
 Avoid filenames that contain only a general type, such as `Button.vue`, `Input.vue`, `Table.vue`, or `Filter.vue`. The containing directory does not replace a descriptive filename.
 
+## Color tokens
+
+Use the semantic color tokens defined in `client/src/style.css`, not raw Tailwind palette classes. Tokens describe a role (`bg-surface`, `text-fg-muted`, `border-line`, `bg-accent`, `text-danger-fg`, and so on) and switch automatically between the light and dark themes, so components never refer to the theme.
+
+```vue
+<!-- Do -->
+<div class="rounded-lg border border-line bg-surface text-fg-muted">
+<!-- Don't -->
+<div class="rounded-lg border border-stone-200 bg-white text-stone-700">
+```
+
+The same rule applies to class strings in `useController.ts` files and `:class` bindings. A color used by only one component may stay as palette classes with `dark:` variants (for example the status pills in `views/imports/components/ImportStatusCell.vue`). Once a second component needs it, add a token. See [Dark mode](../features/dark-mode.md) for the full token list.
+
 ## Table loading standard
 
 Every data table must use automatic infinite loading instead of numbered pages or previous and next navigation buttons.
@@ -173,3 +186,4 @@ Use TanStack Query's `useInfiniteQuery` for server-backed tables. Keep query con
 - Component filenames follow `<SpecificName><GeneralComponent>.vue`.
 - Every data table uses infinite loading with 20 items per load by default.
 - Page code consumes query composables instead of API controllers or Axios.
+- Colors use semantic tokens (`bg-surface`, `text-fg`, `border-line`, ...), not raw palette classes such as `bg-white` or `text-stone-700`.

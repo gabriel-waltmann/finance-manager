@@ -200,32 +200,32 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="relative">
-    <span :class="hideLabel ? 'sr-only' : 'text-sm font-medium text-stone-700'">{{ label }}</span>
+    <span :class="hideLabel ? 'sr-only' : 'text-sm font-medium text-fg-muted'">{{ label }}</span>
     <div class="flex gap-2" :class="{ 'mt-1': !hideLabel }">
       <button
         ref="trigger"
         type="button"
-        class="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-stone-300 bg-white px-3 py-2 text-left text-sm text-stone-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-stone-100"
+        class="flex min-h-10 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-line-strong bg-surface px-3 py-2 text-left text-sm text-fg-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-surface-muted"
         :aria-controls="panelId"
         :aria-expanded="open"
         aria-haspopup="listbox"
         :disabled="disabled"
         @click="toggleOpen"
       >
-        <span v-if="selectedOptions.length === 0" class="truncate text-stone-500">
+        <span v-if="selectedOptions.length === 0" class="truncate text-fg-subtle">
           {{ placeholder }}
         </span>
         <span v-else class="flex min-w-0 flex-wrap gap-1">
           <span
             v-for="option in selectedOptions.slice(0, 2)"
             :key="option.value"
-            class="max-w-32 truncate rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
+            class="max-w-32 truncate rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-fg"
           >
             {{ option.label }}
           </span>
           <span
             v-if="selectedOptions.length > 2"
-            class="rounded bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600"
+            class="rounded bg-surface-muted px-2 py-0.5 text-xs font-medium text-fg-muted"
           >
             +{{ selectedOptions.length - 2 }}
           </span>
@@ -236,7 +236,7 @@ onBeforeUnmount(() => {
       <button
         v-if="model.length > 0"
         type="button"
-        class="rounded-md border border-stone-300 bg-white px-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:cursor-not-allowed disabled:bg-stone-100"
+        class="rounded-md border border-line-strong bg-surface px-2 text-fg-subtle hover:bg-surface-muted hover:text-fg focus:outline-none focus:ring-2 focus:ring-accent disabled:cursor-not-allowed disabled:bg-surface-muted"
         :disabled="disabled"
         :aria-label="`Clear ${label.toLowerCase()}`"
         :title="`Clear ${label.toLowerCase()}`"
@@ -251,20 +251,20 @@ onBeforeUnmount(() => {
         v-if="open"
         :id="panelId"
         ref="panel"
-        class="fixed z-50 rounded-md border border-stone-200 bg-white p-1 shadow-lg"
+        class="fixed z-50 rounded-md border border-line bg-surface p-1 shadow-lg"
         :style="panelStyle"
         role="listbox"
         aria-multiselectable="true"
         @wheel.prevent.stop
       >
-        <p v-if="options.length === 0" class="px-3 py-2 text-sm text-stone-500">
+        <p v-if="options.length === 0" class="px-3 py-2 text-sm text-fg-subtle">
           No options available
         </p>
         <label
           v-for="(option, index) in options"
           v-else
           :key="option.value"
-          class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500 focus-within:bg-emerald-50"
+          class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm text-fg-muted hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent focus-within:bg-accent-soft"
           role="option"
           :aria-selected="activeValues.includes(option.value)"
           :tabindex="activeOptionIndex === index ? 0 : -1"
@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
         >
           <input
             type="checkbox"
-            class="size-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500"
+            class="size-4 rounded border-line-strong text-accent-fg focus:ring-accent"
             :checked="activeValues.includes(option.value)"
             :disabled="disabled"
             tabindex="-1"
@@ -281,17 +281,17 @@ onBeforeUnmount(() => {
           />
           <span>{{ option.label }}</span>
         </label>
-        <div v-if="confirm && options.length > 0" class="flex justify-end gap-2 border-t border-stone-200 bg-white px-2 py-2">
+        <div v-if="confirm && options.length > 0" class="flex justify-end gap-2 border-t border-line bg-surface px-2 py-2">
           <button
             type="button"
-            class="rounded-md px-3 py-1.5 text-sm font-medium text-stone-600 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            class="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-accent"
             @click="closePanel"
           >
             Cancel
           </button>
           <button
             type="button"
-            class="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            class="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-on-accent hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent"
             @click="applySelection"
           >
             Apply

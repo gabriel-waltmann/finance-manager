@@ -55,10 +55,10 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="rounded-lg border border-stone-200 bg-white px-4 py-4">
+  <div class="rounded-lg border border-line bg-surface px-4 py-4">
     <div class="mb-3">
-      <h2 class="text-base font-semibold text-stone-950">Assignments</h2>
-      <p class="mt-1 text-sm text-stone-500">
+      <h2 class="text-base font-semibold text-fg">Assignments</h2>
+      <p class="mt-1 text-sm text-fg-subtle">
         Choose at least one change. It will apply to every matching transaction.
       </p>
     </div>

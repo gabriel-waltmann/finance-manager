@@ -38,10 +38,10 @@ const categoryOptions = computed(() => [
 </script>
 
 <template>
-  <div class="rounded-lg border border-stone-200 bg-white px-4 py-4">
+  <div class="rounded-lg border border-line bg-surface px-4 py-4">
     <div class="mb-3">
-      <h2 class="text-base font-semibold text-stone-950">Choose transactions</h2>
-      <p class="mt-1 text-sm text-stone-500">Use at least one filter to preview transactions.</p>
+      <h2 class="text-base font-semibold text-fg">Choose transactions</h2>
+      <p class="mt-1 text-sm text-fg-subtle">Use at least one filter to preview transactions.</p>
     </div>
 
     <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5 xl:items-end">

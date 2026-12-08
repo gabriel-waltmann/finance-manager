@@ -25,7 +25,7 @@ const connectionLabel = computed(() => {
 
 <template>
   <div
-    class="inline-flex items-center gap-2 rounded-md border border-stone-200 bg-white px-3 py-2 text-sm text-stone-600"
+    class="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm text-fg-muted"
     role="status"
     aria-live="polite"
   >

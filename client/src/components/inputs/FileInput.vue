@@ -31,10 +31,10 @@ function selectFile(event: Event) {
 
 <template>
   <label class="block">
-    <span class="text-sm font-medium text-stone-700">{{ label }}</span>
+    <span class="text-sm font-medium text-fg-muted">{{ label }}</span>
     <input
       ref="input"
-      class="mt-1 block w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 file:mr-3 file:rounded file:border-0 file:bg-stone-100 file:px-3 file:py-1 file:text-sm file:font-medium file:text-stone-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-stone-100"
+      class="mt-1 block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg-muted file:mr-3 file:rounded file:border-0 file:bg-surface-muted file:px-3 file:py-1 file:text-sm file:font-medium file:text-fg-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-surface-muted"
       type="file"
       :accept="accept"
       :disabled="disabled"

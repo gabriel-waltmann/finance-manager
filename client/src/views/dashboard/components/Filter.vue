@@ -50,7 +50,7 @@ function updateOrder(value: string) {
 </script>
 
 <template>
-  <div class="rounded-lg border border-stone-200 bg-white px-4 py-3">
+  <div class="rounded-lg border border-line bg-surface px-4 py-3">
     <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_10rem] xl:items-end">
       <DateInput v-model="startDate" label="Start date" />
       <DateInput v-model="endDate" label="End date" />

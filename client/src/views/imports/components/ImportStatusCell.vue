@@ -8,13 +8,13 @@ defineProps<{
 function statusClasses(status: FileProcessingStatus): string {
   switch (status) {
     case 'Submitted':
-      return 'bg-sky-50 text-sky-700 ring-sky-600/20'
+      return 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-950 dark:text-sky-300 dark:ring-sky-400/30'
     case 'Processing':
-      return 'bg-amber-50 text-amber-700 ring-amber-600/20'
+      return 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-400/30'
     case 'Finished':
-      return 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
+      return 'bg-accent-soft text-accent-fg ring-accent/20'
     case 'Failed':
-      return 'bg-rose-50 text-rose-700 ring-rose-600/20'
+      return 'bg-danger-soft text-danger-fg ring-danger/20'
   }
 }
 </script>

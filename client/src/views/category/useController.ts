@@ -73,12 +73,12 @@ export function useController() {
     cells: [
       {
         component: DataTableTextCell,
-        props: { class: 'font-medium text-stone-950', text: category.title },
+        props: { class: 'font-medium text-fg', text: category.title },
       },
       {
         component: DataTableTextCell,
         props: {
-          class: category.description ? 'whitespace-pre-wrap' : 'text-stone-400',
+          class: category.description ? 'whitespace-pre-wrap' : 'text-fg-subtle',
           text: category.description ?? '—',
         },
       },

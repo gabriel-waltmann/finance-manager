@@ -12,7 +12,7 @@ const orderOptions = [
 </script>
 
 <template>
-  <div class="rounded-lg border border-stone-200 bg-white px-4 py-3">
+  <div class="rounded-lg border border-line bg-surface px-4 py-3">
     <div class="grid gap-3 md:grid-cols-[minmax(14rem,1fr)_12rem] md:items-end">
       <TextInput
         v-model="search"
