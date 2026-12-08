@@ -31,6 +31,8 @@ public interface ITransactionAssignmentRepository
     CancellationToken cancellationToken = default
   );
 
+  void Add(TransactionPersonAssignment assignment);
+  void Update(TransactionPersonAssignment assignment);
   void Add(TransactionCategoryAssignment assignment);
   void Update(TransactionCategoryAssignment assignment);
 }
