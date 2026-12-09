@@ -218,3 +218,5 @@ FakesAssemblies/
 .env.local
 
 examples
+
+.claude
