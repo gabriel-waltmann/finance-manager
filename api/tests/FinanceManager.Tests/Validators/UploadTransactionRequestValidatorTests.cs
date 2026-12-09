@@ -108,6 +108,20 @@ public class UploadTransactionRequestValidatorTests
       .ShouldHaveValidationErrorFor(item => item.File);
   }
 
+  [Fact]
+  public void Upload_rejects_nubank_custody_category()
+  {
+    var request = new UpladTransactionRequest
+    {
+      File = CreateFile([1], "transactions.csv"),
+      Category = FileCategoryName.NubankCustody
+    };
+
+    new UpladTransactionRequestValidator()
+      .TestValidate(request)
+      .ShouldHaveValidationErrorFor(item => item.Category);
+  }
+
   private static FormFile CreateFile(byte[] data, string fileName)
   {
     return new FormFile(new MemoryStream(data), 0, data.Length, "File", fileName);

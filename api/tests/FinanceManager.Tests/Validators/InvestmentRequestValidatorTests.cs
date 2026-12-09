@@ -3,6 +3,7 @@ using api.Validators.Investment;
 using FinanceManager.Domain.Investments;
 using FinanceManager.Tests.Application.Fakes;
 using FluentValidation.TestHelper;
+using Microsoft.AspNetCore.Http;
 
 namespace api.Tests.Validators;
 
@@ -129,4 +130,61 @@ public class InvestmentRequestValidatorTests
     result.ShouldHaveValidationErrorFor(item => item.Type);
     result.ShouldHaveValidationErrorFor(item => item.Institution);
   }
+
+  [Fact]
+  public void Preview_requires_a_pdf()
+  {
+    var validator = new PreviewStatementRequestValidator();
+
+    validator.TestValidate(new PreviewStatementRequest { File = CreateFile([1], "statement.csv") })
+      .ShouldHaveValidationErrorFor(item => item.File);
+    validator.TestValidate(new PreviewStatementRequest { File = CreateFile([], "statement.pdf") })
+      .ShouldHaveValidationErrorFor(item => item.File);
+    validator.TestValidate(new PreviewStatementRequest { File = CreateFile([1], "statement.PDF") })
+      .ShouldNotHaveAnyValidationErrors();
+  }
+
+  [Fact]
+  public void Import_rejects_empty_rows_and_empty_file_id()
+  {
+    var result = new ImportStatementRequestValidator(Clock).TestValidate(new ImportStatementRequest
+    {
+      FileId = Guid.Empty,
+      Date = new DateTime(2026, 12, 8),
+      Rows = []
+    });
+
+    result.ShouldHaveValidationErrorFor(item => item.FileId);
+    result.ShouldHaveValidationErrorFor(item => item.Rows);
+  }
+
+  [Fact]
+  public void Import_validates_each_row_and_the_date()
+  {
+    var result = new ImportStatementRequestValidator(Clock).TestValidate(new ImportStatementRequest
+    {
+      FileId = Guid.NewGuid(),
+      Date = new DateTime(2026, 12, 10),
+      Rows =
+      [
+        new ImportStatementRowRequest
+        {
+          MatchedInvestmentId = Guid.Empty,
+          Type = InvestmentType.Caixinha,
+          Name = "",
+          Institution = "Nubank",
+          LiquidityDays = 0,
+          Position = new PositionValuesRequest { GrossBalance = -1m }
+        }
+      ]
+    });
+
+    result.ShouldHaveValidationErrorFor(item => item.Date);
+    result.ShouldHaveValidationErrorFor("Rows[0].MatchedInvestmentId");
+    result.ShouldHaveValidationErrorFor("Rows[0].Name");
+    result.ShouldHaveValidationErrorFor("Rows[0].Position.GrossBalance");
+  }
+
+  private static FormFile CreateFile(byte[] data, string fileName) =>
+    new(new MemoryStream(data), 0, data.Length, "File", fileName);
 }

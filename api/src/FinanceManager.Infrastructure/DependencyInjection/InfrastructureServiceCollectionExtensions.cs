@@ -4,6 +4,7 @@ using api.Models.Database;
 using api.Settings;
 using FinanceManager.Application.Abstractions.Persistence;
 using FinanceManager.Application.Abstractions.Statements;
+using FinanceManager.Infrastructure.Persistence.Files;
 using FinanceManager.Infrastructure.Persistence.Investments;
 using FinanceManager.Infrastructure.Persistence.Transactions;
 using FinanceManager.Infrastructure.Statements;
@@ -33,6 +34,7 @@ public static class InfrastructureServiceCollectionExtensions
     services.AddScoped<IReferenceDataReader, ReferenceDataReader>();
     services.AddScoped<IInvestmentRepository, InvestmentRepository>();
     services.AddScoped<IInvestmentReadRepository, InvestmentReadRepository>();
+    services.AddScoped<IFileStore, FileStore>();
     services.AddScoped<IUnitOfWork, EfUnitOfWork>();
     services.AddSingleton<IStatementParser, NubankCustodyStatementParser>();
 

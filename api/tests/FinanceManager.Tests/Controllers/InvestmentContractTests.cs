@@ -4,12 +4,18 @@ using api.Models.Database;
 using api.Requests.Common;
 using api.Requests.Investment;
 using api.Responses.Investment;
+using FinanceManager.Application.Common.Exceptions;
 using FinanceManager.Application.Investments.Create;
+using FinanceManager.Application.Investments.ImportStatement;
+using FinanceManager.Application.Investments.PreviewStatement;
 using FinanceManager.Application.Investments.Delete;
 using FinanceManager.Application.Investments.RecordPosition;
 using FinanceManager.Application.Investments.Update;
 using FinanceManager.Domain.Investments;
+using FinanceManager.Infrastructure.Persistence.Files;
 using FinanceManager.Infrastructure.Persistence.Investments;
+using FinanceManager.Tests.Application.Fakes;
+using Microsoft.AspNetCore.Http;
 using FinanceManager.Infrastructure.Persistence.Transactions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -105,7 +111,60 @@ public sealed class InvestmentContractTests
     Assert.Equal(404, Assert.IsType<ObjectResult>(missingRecord.Result).StatusCode);
   }
 
+  [Fact]
+  public async Task Statement_controllers_map_statuses()
+  {
+    await using var context = new DatabaseContext(
+      new DbContextOptionsBuilder<DatabaseContext>()
+        .UseInMemoryDatabase(Guid.NewGuid().ToString())
+        .Options
+    );
+    var repository = new InvestmentRepository(context);
+    var unitOfWork = new EfUnitOfWork(context);
+    var files = new FileStore(context);
+    var preview = new PreviewStatementController(
+      NullLogger<PreviewStatementController>.Instance,
+      new PreviewStatementHandler(
+        new StatementParserFake { Failure = new StatementNotRecognizedException() },
+        files, repository, unitOfWork, TimeProvider.System
+      )
+    );
+    var import = new ImportStatementController(
+      NullLogger<ImportStatementController>.Instance,
+      new ImportStatementHandler(files, repository, unitOfWork, TimeProvider.System)
+    );
+    var bytes = new byte[] { 1, 2, 3 };
+
+    var rejected = await preview.ExecuteAsync(new PreviewStatementRequest
+    {
+      File = new FormFile(new MemoryStream(bytes), 0, bytes.Length, "File", "statement.pdf")
+    }, CancellationToken.None);
+    var missingFile = await import.ExecuteAsync(new ImportStatementRequest
+    {
+      FileId = Guid.NewGuid(),
+      Date = new DateTime(2026, 12, 8),
+      Rows =
+      [
+        new ImportStatementRowRequest
+        {
+          Type = InvestmentType.Caixinha,
+          Name = "Reserva",
+          Institution = "Nubank",
+          Position = new PositionValuesRequest { GrossBalance = 1m }
+        }
+      ]
+    }, CancellationToken.None);
+
+    var rejectedResult = Assert.IsType<ObjectResult>(rejected.Result);
+    Assert.Equal(422, rejectedResult.StatusCode);
+    Assert.Contains("Statement layout not recognised.", JsonSerializer.Serialize(rejectedResult.Value));
+    Assert.Empty(context.Files);
+    Assert.Equal(404, Assert.IsType<ObjectResult>(missingFile).StatusCode);
+  }
+
   [Theory]
+  [InlineData(typeof(PreviewStatementController), "/investments/statement/preview")]
+  [InlineData(typeof(ImportStatementController), "/investments/statement")]
   [InlineData(typeof(ListInvestmentController), "/investments")]
   [InlineData(typeof(CreateInvestmentController), "/investment")]
   [InlineData(typeof(UpdateInvestmentController), "/investment/{id}")]

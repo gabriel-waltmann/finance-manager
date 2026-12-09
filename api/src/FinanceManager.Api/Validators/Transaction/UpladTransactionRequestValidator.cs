@@ -1,3 +1,4 @@
+using api.Models.FileCategory;
 using api.Normalization;
 using api.Requests.Transaction;
 using api.Validators.Common;
@@ -27,7 +28,7 @@ public class UpladTransactionRequestValidator : AbstractValidator<UpladTransacti
 
     RuleFor(request => request.Category)
       .NotNull()
-      .IsInEnum()
+      .Must(category => category is FileCategoryName.CreditCard or FileCategoryName.Extrato)
       .WithMessage("Category must be CreditCard or Extrato.");
 
     RuleFor(request => request.PersonId)

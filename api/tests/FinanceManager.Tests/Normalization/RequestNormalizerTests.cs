@@ -176,6 +176,35 @@ public class RequestNormalizerTests
   }
 
   [Fact]
+  public void Import_statement_rows_are_normalized_through_the_request()
+  {
+    var request = new ImportStatementRequest
+    {
+      FileId = Guid.NewGuid(),
+      Date = new DateTime(2026, 12, 8),
+      Rows =
+      [
+        new ImportStatementRowRequest
+        {
+          Type = InvestmentType.Fii,
+          Name = " Fundo Exemplo Renda ",
+          Ticker = " abcd11 ",
+          Institution = " Nubank ",
+          LiquidityDays = 2
+        }
+      ]
+    };
+    var normalizer = new ImportStatementRequestNormalizer();
+
+    normalizer.Normalize(request);
+    normalizer.Normalize(request);
+
+    Assert.Equal("Fundo Exemplo Renda", request.Rows[0].Name);
+    Assert.Equal("ABCD11", request.Rows[0].Ticker);
+    Assert.Equal("Nubank", request.Rows[0].Institution);
+  }
+
+  [Fact]
   public void Every_string_request_uses_auto_properties_and_has_one_registered_policy()
   {
     var normalizers = CreateNormalizers();
@@ -230,7 +259,9 @@ public class RequestNormalizerTests
       new ListTransactionImportRequestNormalizer(),
       new GetDashboardRequestNormalizer(),
       new CreateInvestmentRequestNormalizer(),
-      new UpdateInvestmentRequestNormalizer()
+      new UpdateInvestmentRequestNormalizer(),
+      new ImportStatementRequestNormalizer(),
+      new ImportStatementRowRequestNormalizer()
     ];
   }
 

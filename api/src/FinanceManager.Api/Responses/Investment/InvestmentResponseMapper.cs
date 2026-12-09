@@ -1,5 +1,6 @@
 using api.Requests.Investment;
 using FinanceManager.Application.Investments.Contracts;
+using FinanceManager.Application.Investments.ImportStatement;
 
 namespace api.Responses.Investment;
 
@@ -54,5 +55,47 @@ public static class InvestmentResponseMapper
     request.IncomeTax,
     request.Iof,
     request.Fees
+  );
+
+  public static StatementPreviewResponse Map(StatementPreviewData data) => new()
+  {
+    FileId = data.FileId,
+    Date = data.Date,
+    Rows = data.Rows.Select(Map).ToList()
+  };
+
+  public static StatementPreviewRowResponse Map(StatementPreviewRow data) => new()
+  {
+    MatchedInvestmentId = data.MatchedInvestmentId,
+    Type = data.Row.Type,
+    Name = data.Row.Name,
+    Ticker = data.Row.Ticker,
+    Institution = data.Row.Institution,
+    MaturityDate = data.Row.MaturityDate,
+    LiquidityDays = data.Row.LiquidityDays,
+    Position = new PositionValuesResponse
+    {
+      Quantity = data.Row.Position.Quantity,
+      InvestedAmount = data.Row.Position.InvestedAmount,
+      GrossBalance = data.Row.Position.GrossBalance,
+      IncomeTax = data.Row.Position.IncomeTax,
+      Iof = data.Row.Position.Iof,
+      Fees = data.Row.Position.Fees
+    }
+  };
+
+  public static ImportStatementCommand ToCommand(ImportStatementRequest request) => new(
+    request.FileId,
+    request.Date!.Value,
+    request.Rows.Select(row => new ImportStatementRow(
+      row.MatchedInvestmentId,
+      row.Type!.Value,
+      row.Name,
+      row.Ticker,
+      row.Institution,
+      row.MaturityDate,
+      row.LiquidityDays,
+      ToValues(row.Position)
+    )).ToList()
   );
 }

@@ -11,7 +11,9 @@ using api.Validators;
 using api.Validators.Common;
 using FinanceManager.Application.Investments.Create;
 using FinanceManager.Application.Investments.Delete;
+using FinanceManager.Application.Investments.ImportStatement;
 using FinanceManager.Application.Investments.List;
+using FinanceManager.Application.Investments.PreviewStatement;
 using FinanceManager.Application.Investments.RecordPosition;
 using FinanceManager.Application.Investments.Update;
 using FinanceManager.Application.TransactionCategories.Set;
@@ -80,6 +82,8 @@ builder.Services.AddScoped<CreateInvestmentHandler>();
 builder.Services.AddScoped<UpdateInvestmentHandler>();
 builder.Services.AddScoped<DeleteInvestmentHandler>();
 builder.Services.AddScoped<RecordInvestmentPositionHandler>();
+builder.Services.AddScoped<PreviewStatementHandler>();
+builder.Services.AddScoped<ImportStatementHandler>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o => o.CustomSchemaIds(type => type.ToString()));
