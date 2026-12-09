@@ -3,10 +3,12 @@ import { ref, watch } from 'vue'
 
 withDefaults(
   defineProps<{
+    hideLabel?: boolean
     label: string
     required?: boolean
   }>(),
   {
+    hideLabel: false,
     required: false,
   },
 )
@@ -62,10 +64,11 @@ function handleInput(event: Event) {
 
 <template>
   <label class="block">
-    <span class="text-sm font-medium text-fg-muted">{{ label }}</span>
+    <span :class="hideLabel ? 'sr-only' : 'text-sm font-medium text-fg-muted'">{{ label }}</span>
     <input
       :value="displayValue"
-      class="mt-1 w-full rounded-md border border-line-strong px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      class="w-full rounded-md border border-line-strong px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      :class="{ 'mt-1': !hideLabel }"
       type="text"
       inputmode="decimal"
       :required="required"

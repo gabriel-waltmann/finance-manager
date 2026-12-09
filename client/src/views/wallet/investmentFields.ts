@@ -2,6 +2,7 @@ import type {
   InvestmentPositionPayload,
   InvestmentType,
   PositionValues,
+  StatementPreviewRow,
 } from '@/entities/InvestmentEntity'
 
 export const INVESTMENT_TYPE_LABELS: Record<InvestmentType, string> = {
@@ -98,6 +99,16 @@ export interface PositionForm {
   incomeTax: string
   iof: string
   fees: string
+}
+
+// One editable row of the statement review: the parsed row, its values as form
+// strings, and whether the user keeps it.
+export interface StatementReviewRow {
+  key: string
+  included: boolean
+  matched: boolean
+  row: StatementPreviewRow
+  form: PositionForm
 }
 
 export function positionFormFrom(values: PositionValues | null, date: string): PositionForm {

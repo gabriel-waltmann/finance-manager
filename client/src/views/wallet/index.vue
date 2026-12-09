@@ -4,6 +4,7 @@ import ConfirmDialog from '@/components/dialogs/ConfirmDialog.vue'
 import ViewHeader from '@/components/headers/ViewHeader.vue'
 import InvestmentFormDialog from './components/InvestmentFormDialog.vue'
 import PositionFormDialog from './components/PositionFormDialog.vue'
+import StatementReviewDialog from './components/StatementReviewDialog.vue'
 import WalletAllocation from './components/WalletAllocation.vue'
 import WalletSummaryCards from './components/WalletSummaryCards.vue'
 import WalletTable from './components/WalletTable.vue'
@@ -11,6 +12,18 @@ import { useController } from './useController'
 
 const {
   allocation,
+  closeStatement,
+  confirmStatement,
+  importingStatement,
+  includedCount,
+  openStatement,
+  readStatement,
+  readingStatement,
+  reviewRows,
+  statementFile,
+  statementOpen,
+  statementPreview,
+  statementStep,
   cancelDelete,
   closeForm,
   closePositionForm,
@@ -41,6 +54,7 @@ const {
   <section class="space-y-5">
     <ViewHeader title="Wallet">
       <template #actions>
+        <FilledButton text="Import statement" color="stone" @click="openStatement" />
         <FilledButton text="New investment" @click="openCreateForm" />
       </template>
     </ViewHeader>
@@ -87,6 +101,20 @@ const {
     :saving="recording"
     @close="closePositionForm"
     @submit="submitPosition"
+  />
+
+  <StatementReviewDialog
+    v-model:file="statementFile"
+    :date="statementPreview?.date ?? null"
+    :importing="importingStatement"
+    :included-count="includedCount"
+    :open="statementOpen"
+    :reading="readingStatement"
+    :rows="reviewRows"
+    :step="statementStep"
+    @close="closeStatement"
+    @confirm="confirmStatement"
+    @read="readStatement"
   />
 
   <ConfirmDialog

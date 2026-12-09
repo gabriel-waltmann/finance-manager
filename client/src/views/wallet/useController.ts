@@ -5,12 +5,15 @@ import {
   type CreateInvestmentPayload,
   type InvestmentPayload,
   type InvestmentType,
+  type StatementPreviewEntity,
   type WalletItemEntity,
 } from '@/entities/InvestmentEntity'
 import { displayBRLCurrency, displayDate, displayPercent, inputDate, todayInputDate } from '@/lib/format'
 import {
   useDeleteInvestmentMutation,
+  useImportStatementMutation,
   useInvestmentsQuery,
+  usePreviewStatementMutation,
   useRecordPositionMutation,
   useSaveInvestmentMutation,
 } from '@/queries/InvestmentQueries'
@@ -24,8 +27,10 @@ import {
   positionFieldsFor,
   positionFormFrom,
   toPositionPayload,
+  toPositionValues,
   type AllocationItem,
   type PositionForm,
+  type StatementReviewRow,
 } from './investmentFields'
 
 const tableHeaders: DataTableHeader[] = [
@@ -263,6 +268,79 @@ export function useController() {
     }
   }
 
+  // Statement import: choose a PDF, review the parsed rows, then confirm.
+  const statementOpen = ref(false)
+  const statementStep = ref<'choose' | 'review'>('choose')
+  const statementFile = ref<File | null>(null)
+  const statementPreview = ref<StatementPreviewEntity | null>(null)
+  const reviewRows = ref<StatementReviewRow[]>([])
+  const includedCount = computed(() => reviewRows.value.filter((row) => row.included).length)
+
+  const previewMutation = usePreviewStatementMutation({
+    onSuccess: (preview) => {
+      statementPreview.value = preview
+      reviewRows.value = preview.rows.map((row, index) => ({
+        key: `${index}-${row.type}-${row.ticker ?? row.name}`,
+        included: true,
+        matched: row.matchedInvestmentId !== null,
+        row,
+        form: positionFormFrom(row.position, inputDate(preview.date)),
+      }))
+      statementStep.value = 'review'
+    },
+    onError: (mutationError) => toast.error(readError(mutationError)),
+  })
+  const importMutation = useImportStatementMutation({
+    onSuccess: () => {
+      toast.success('Statement imported')
+      statementOpen.value = false
+      resetStatement()
+    },
+    onError: (mutationError) => toast.error(readError(mutationError)),
+  })
+  const readingStatement = computed(() => previewMutation.isPending.value)
+  const importingStatement = computed(() => importMutation.isPending.value)
+
+  function resetStatement() {
+    statementStep.value = 'choose'
+    statementFile.value = null
+    statementPreview.value = null
+    reviewRows.value = []
+  }
+
+  function openStatement() {
+    resetStatement()
+    statementOpen.value = true
+  }
+
+  function closeStatement() {
+    if (!readingStatement.value && !importingStatement.value) {
+      statementOpen.value = false
+      resetStatement()
+    }
+  }
+
+  function readStatement() {
+    if (statementFile.value) {
+      previewMutation.mutate(statementFile.value)
+    }
+  }
+
+  function confirmStatement() {
+    const preview = statementPreview.value
+    if (!preview || includedCount.value === 0) {
+      return
+    }
+
+    importMutation.mutate({
+      fileId: preview.fileId,
+      date: inputDate(preview.date),
+      rows: reviewRows.value
+        .filter((row) => row.included)
+        .map((row) => ({ ...row.row, position: toPositionValues(row.row.type, row.form) })),
+    })
+  }
+
   watch(
     () => investmentsQuery.error.value,
     (queryError) => {
@@ -278,6 +356,18 @@ export function useController() {
 
   return {
     allocation,
+    closeStatement,
+    confirmStatement,
+    importingStatement,
+    includedCount,
+    openStatement,
+    readStatement,
+    readingStatement,
+    reviewRows,
+    statementFile,
+    statementOpen,
+    statementPreview,
+    statementStep,
     cancelDelete,
     closeForm,
     closePositionForm,
