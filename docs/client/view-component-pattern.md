@@ -166,6 +166,8 @@ Every data table must use automatic infinite loading instead of numbered pages o
 
 Use TanStack Query's `useInfiniteQuery` for server-backed tables. Keep query configuration in the query module, infinite-loading state and observer behavior in the page's `useController.ts`, and table markup in a component named with the `Table` suffix.
 
+**Exception: the wallet table.** `GET /investments` returns the whole wallet in one response and has no paging parameters, so `views/wallet/components/WalletTable.vue` uses `DataTable` without the infinite-loading props. Keep this exception to endpoints that are unpaged by design. A list that can grow without bound still needs a paged endpoint and infinite loading.
+
 ## Adding a new page
 
 1. Create a lowercase feature folder under `client/src/views`.
@@ -184,6 +186,6 @@ Use TanStack Query's `useInfiniteQuery` for server-backed tables. Keep query con
 - Page-only components live in the page's `components` folder.
 - Cross-page components live in `client/src/components`.
 - Component filenames follow `<SpecificName><GeneralComponent>.vue`.
-- Every data table uses infinite loading with 20 items per load by default.
+- Every data table uses infinite loading with 20 items per load by default (the unpaged wallet table is the documented exception).
 - Page code consumes query composables instead of API controllers or Axios.
 - Colors use semantic tokens (`bg-surface`, `text-fg`, `border-line`, ...), not raw palette classes such as `bg-white` or `text-stone-700`.

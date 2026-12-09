@@ -65,7 +65,7 @@ Transaction imports use the same create-transaction use case after CSV normaliza
 
 ## Migration status
 
-Transactions, transaction-person assignments, and transaction-category assignments use all four layers. Dashboard, person/category CRUD, file storage, file-processing, imports, jobs, and SSE remain legacy services in the API project. Legacy services may temporarily use Infrastructure persistence records and `DatabaseContext`; new transaction code may not.
+Transactions, transaction-person assignments, transaction-category assignments, and investments (the wallet, including custody-statement import) use all four layers. Dashboard, person/category CRUD, file storage, file-processing, imports, jobs, and SSE remain legacy services in the API project. Legacy services may temporarily use Infrastructure persistence records and `DatabaseContext`; new transaction code may not.
 
 When migrating another feature, add its domain behavior, Application ports/use cases, Infrastructure adapters, and API mappings in that order. Remove the legacy service only after every caller—including hosted workers—uses the new Application boundary.
 

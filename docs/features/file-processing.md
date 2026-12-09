@@ -15,6 +15,8 @@ Transaction CSV imports are asynchronous. The upload request stores the original
 | `TransactionImportEventBroadcaster` | Fans status changes out to connected SSE subscribers inside the API process. |
 | `views/imports/` | Lists imports, uploads files, opens the SSE connection, and reconciles live updates with the API. |
 
+The `files` table also holds Nubank custody statement PDFs (category `NubankCustody`). The wallet preview endpoint saves them directly. They do not go through the queue, so they have no `files_processing` row. See [Wallet](./wallet.md#statement-import).
+
 `file_id`, `file_processing_id`, and `transaction_id` are application-level links in the current file/import schema; these models do not configure EF Core navigation properties or database foreign-key constraints.
 
 Files are currently an internal import resource: there are no public file list, download, update, or delete endpoints. `FileService` only creates a file from an upload and retrieves it by ID for the worker. Although the model has update and soft-delete timestamps, the current workflow does not change them, so uploaded bytes remain in the database. Validation trusts the `.csv` extension rather than the MIME type; malformed CSV content is detected later by the worker and produces a `Failed` import.

@@ -10,6 +10,7 @@
 - [Categories](./features/category.md): category CRUD, validation, soft deletion, and multi-category transaction assignment.
 - [Transactions](./features/transactions.md): transaction storage, CRUD endpoints, filtering, duplicate detection, and person data in responses.
 - [File processing and import status](./features/file-processing.md): file persistence, RabbitMQ processing, CSV mappings, import statuses, and live client updates.
+- [Wallet (investments)](./features/wallet.md): investment holdings, dated balances, wallet page, and custody-statement PDF import.
 - [Dark mode](./features/dark-mode.md): semantic color tokens, light/dark/system preference, persistence, and no-flash loading.
 
 ## Development guides

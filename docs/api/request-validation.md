@@ -27,7 +27,11 @@ One strongly typed normalizer per string-bearing request applies field-specific 
 | Person create/update | Name is nonblank and at most 120 characters; email is nonblank, valid, and at most 254 characters; phone number is nonblank and at most 32 characters. |
 | Transaction create/update | Date is not the default value; title is nonblank and at most 200 characters; amount is nonzero. Positive and negative amounts are accepted. |
 | Assignment create/update | `personId` and `transactionId` are non-empty GUIDs. |
-| Transaction upload | File is present, non-empty, has a `.csv` extension, is no larger than 10 MB, and has a safe basename of at most 255 characters; category is `CreditCard` or `Extrato`. MIME type is not used as an authority. |
+| Transaction upload | File is present, non-empty, has a `.csv` extension, is no larger than 10 MB, and has a safe basename of at most 255 characters; category is `CreditCard` or `Extrato` (`NubankCustody` is rejected). MIME type is not used as an authority. |
+| Investment create/update | Type is a defined `InvestmentType` (`Caixinha`, `TesouroDireto`, `Stock`, `Fii`, `Other`), sent as a string; name and institution are nonblank and at most 120 characters; ticker is optional and at most 12 characters (uppercased, blank becomes `null`); liquidity days are between 0 and 365. A create body may include a first balance, checked with the balance rules. |
+| Investment balance | Date is required and not after today's UTC date; gross balance, IR, IOF, and fees are at least 0; quantity and invested amount are at least 0 when present. |
+| Statement preview | File is present, non-empty, has a `.pdf` extension, is no larger than 10 MB, and has a safe basename of at most 255 characters. A file that is not a readable custody statement passes validation and returns `422` from the endpoint. |
+| Statement import | `fileId` is a non-empty GUID; date is required and not in the future; at least one row; each row follows the investment and balance rules, and an optional `matchedInvestmentId` cannot be empty. |
 | Entity routes and deleted records | Route IDs are valid non-empty GUIDs; `withDeleted`, when supplied, is a valid boolean. |
 
 Transaction dates may be in the past or future. Phone numbers intentionally have no locale-specific format rule.
