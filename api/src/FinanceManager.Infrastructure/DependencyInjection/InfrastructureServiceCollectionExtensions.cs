@@ -3,6 +3,7 @@ using api.Helpers.Database;
 using api.Models.Database;
 using api.Settings;
 using FinanceManager.Application.Abstractions.Persistence;
+using FinanceManager.Infrastructure.Persistence.Investments;
 using FinanceManager.Infrastructure.Persistence.Transactions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -28,6 +29,8 @@ public static class InfrastructureServiceCollectionExtensions
     services.AddScoped<ITransactionReadRepository, TransactionReadRepository>();
     services.AddScoped<ITransactionAssignmentRepository, TransactionAssignmentRepository>();
     services.AddScoped<IReferenceDataReader, ReferenceDataReader>();
+    services.AddScoped<IInvestmentRepository, InvestmentRepository>();
+    services.AddScoped<IInvestmentReadRepository, InvestmentReadRepository>();
     services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
     AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);

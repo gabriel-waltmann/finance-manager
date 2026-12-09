@@ -1,6 +1,8 @@
 using api.Models.Category;
 using api.Models.File;
 using api.Models.FileProcessing;
+using api.Models.Investment;
+using api.Models.InvestmentPosition;
 using api.Models.Person;
 using api.Models.Transaction;
 using api.Models.TransactionCategory;
@@ -27,6 +29,10 @@ public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCont
   public DbSet<FileModel> Files { get; set; } = null!;
 
   public DbSet<FileProcessingModel> FilesProcessing { get; set; } = null!;
+
+  public DbSet<InvestmentModel> Investments { get; set; } = null!;
+
+  public DbSet<InvestmentPositionModel> InvestmentPositions { get; set; } = null!;
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -78,5 +84,35 @@ public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCont
       .WithMany()
       .HasForeignKey(transactionPerson => transactionPerson.TransactionId)
       .OnDelete(DeleteBehavior.Restrict);
+
+    modelBuilder.Entity<InvestmentModel>()
+      .Property(investment => investment.Type)
+      .HasConversion<string>();
+
+    modelBuilder.Entity<InvestmentPositionModel>(position =>
+    {
+      position.ToTable(table => table.HasCheckConstraint(
+        "ck_investment_positions_non_negative",
+        "gross_balance >= 0 AND income_tax >= 0 AND iof >= 0 AND fees >= 0 " +
+        "AND (quantity IS NULL OR quantity >= 0) " +
+        "AND (invested_amount IS NULL OR invested_amount >= 0)"
+      ));
+      position.Property(item => item.Quantity).HasPrecision(18, 8);
+      position.Property(item => item.Invested_amount).HasPrecision(18, 2);
+      position.Property(item => item.Gross_balance).HasPrecision(18, 2);
+      position.Property(item => item.Income_tax).HasPrecision(18, 2);
+      position.Property(item => item.Iof).HasPrecision(18, 2);
+      position.Property(item => item.Fees).HasPrecision(18, 2);
+      position.HasIndex(item => new { item.InvestmentId, item.Date }).IsUnique();
+      position.HasOne<InvestmentModel>()
+        .WithMany()
+        .HasForeignKey(item => item.InvestmentId)
+        .OnDelete(DeleteBehavior.Restrict);
+      position.HasOne<FileModel>()
+        .WithMany()
+        .HasForeignKey(item => item.FileId)
+        .IsRequired(false)
+        .OnDelete(DeleteBehavior.Restrict);
+    });
   }
 }

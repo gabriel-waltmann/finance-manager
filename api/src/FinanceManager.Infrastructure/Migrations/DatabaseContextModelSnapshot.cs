@@ -133,6 +133,127 @@ namespace api.Migrations
                     b.ToTable("files_processing");
                 });
 
+            modelBuilder.Entity("api.Models.Investment.InvestmentModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("Created_at")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("Deleted_at")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Institution")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("institution");
+
+                    b.Property<int>("Liquidity_days")
+                        .HasColumnType("integer")
+                        .HasColumnName("liquidity_days");
+
+                    b.Property<DateTime?>("Maturity_date")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("maturity_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Ticker")
+                        .HasColumnType("text")
+                        .HasColumnName("ticker");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type");
+
+                    b.Property<DateTime?>("Updated_at")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("investments");
+                });
+
+            modelBuilder.Entity("api.Models.InvestmentPosition.InvestmentPositionModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("Created_at")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("date");
+
+                    b.Property<decimal>("Fees")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("fees");
+
+                    b.Property<Guid?>("FileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("file_id");
+
+                    b.Property<decimal>("Gross_balance")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("gross_balance");
+
+                    b.Property<decimal>("Income_tax")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("income_tax");
+
+                    b.Property<decimal?>("Invested_amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("invested_amount");
+
+                    b.Property<Guid>("InvestmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("investment_id");
+
+                    b.Property<decimal>("Iof")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("iof");
+
+                    b.Property<decimal?>("Quantity")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("quantity");
+
+                    b.Property<DateTime?>("Updated_at")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileId");
+
+                    b.HasIndex("InvestmentId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("investment_positions", t =>
+                        {
+                            t.HasCheckConstraint("ck_investment_positions_non_negative", "gross_balance >= 0 AND income_tax >= 0 AND iof >= 0 AND fees >= 0 AND (quantity IS NULL OR quantity >= 0) AND (invested_amount IS NULL OR invested_amount >= 0)");
+                        });
+                });
+
             modelBuilder.Entity("api.Models.Person.PersonModel", b =>
                 {
                     b.Property<Guid>("Id")
@@ -319,6 +440,20 @@ namespace api.Migrations
                         .HasFilter("deleted_at IS NULL");
 
                     b.ToTable("transactions_person");
+                });
+
+            modelBuilder.Entity("api.Models.InvestmentPosition.InvestmentPositionModel", b =>
+                {
+                    b.HasOne("api.Models.File.FileModel", null)
+                        .WithMany()
+                        .HasForeignKey("FileId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("api.Models.Investment.InvestmentModel", null)
+                        .WithMany()
+                        .HasForeignKey("InvestmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("api.Models.TransactionCategory.TransactionCategoryModel", b =>
