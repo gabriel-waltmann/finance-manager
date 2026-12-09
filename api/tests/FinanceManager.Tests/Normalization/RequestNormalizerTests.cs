@@ -3,12 +3,15 @@ using System.Runtime.CompilerServices;
 using api.Normalization;
 using api.Normalization.Category;
 using api.Normalization.Dashboard;
+using api.Normalization.Investment;
 using api.Normalization.Person;
 using api.Normalization.Transaction;
 using api.Requests.Category;
 using api.Requests.Dashboard;
+using api.Requests.Investment;
 using api.Requests.Person;
 using api.Requests.Transaction;
+using FinanceManager.Domain.Investments;
 
 namespace api.Tests.Normalization;
 
@@ -138,6 +141,41 @@ public class RequestNormalizerTests
   }
 
   [Fact]
+  public void Investment_requests_are_normalized_idempotently()
+  {
+    var create = new CreateInvestmentRequest
+    {
+      Type = InvestmentType.Fii,
+      Name = "  Jose\u0301 Fund ",
+      Ticker = " abcd11 ",
+      Institution = " Nubank ",
+      LiquidityDays = 2
+    };
+    var update = new UpdateInvestmentRequest
+    {
+      Type = InvestmentType.Caixinha,
+      Name = " Reserva ",
+      Ticker = "   ",
+      Institution = " Nubank ",
+      LiquidityDays = 0
+    };
+    var createNormalizer = new CreateInvestmentRequestNormalizer();
+    var updateNormalizer = new UpdateInvestmentRequestNormalizer();
+
+    createNormalizer.Normalize(create);
+    updateNormalizer.Normalize(update);
+    createNormalizer.Normalize(create);
+    updateNormalizer.Normalize(update);
+
+    Assert.Equal("Jos\u00e9 Fund", create.Name);
+    Assert.Equal("ABCD11", create.Ticker);
+    Assert.Equal("Nubank", create.Institution);
+    Assert.Equal("Reserva", update.Name);
+    Assert.Null(update.Ticker);
+    Assert.Equal("Nubank", update.Institution);
+  }
+
+  [Fact]
   public void Every_string_request_uses_auto_properties_and_has_one_registered_policy()
   {
     var normalizers = CreateNormalizers();
@@ -145,7 +183,7 @@ public class RequestNormalizerTests
     var requestTypes = typeof(CreatePersonRequest).Assembly
       .GetTypes()
       .Where(type => type.Namespace?.StartsWith("api.Requests", StringComparison.Ordinal) == true)
-      .Where(type => type.GetProperties().Any(IsWritableStringProperty))
+      .Where(type => NeedsNormalizer(type, []))
       .OrderBy(type => type.FullName)
       .ToArray();
 
@@ -190,8 +228,34 @@ public class RequestNormalizerTests
       new AutoAssignTransactionFilterRequestNormalizer(),
       new AutoAssignTransactionsRequestNormalizer(),
       new ListTransactionImportRequestNormalizer(),
-      new GetDashboardRequestNormalizer()
+      new GetDashboardRequestNormalizer(),
+      new CreateInvestmentRequestNormalizer(),
+      new UpdateInvestmentRequestNormalizer()
     ];
+  }
+
+  // A request needs a policy when it has a writable string, or nests a request
+  // (directly or in a List<T>) that does.
+  private static bool NeedsNormalizer(Type type, HashSet<Type> visiting)
+  {
+    if (!visiting.Add(type))
+    {
+      return false;
+    }
+
+    return type.GetProperties().Any(property =>
+      IsWritableStringProperty(property) ||
+      (IsRequestType(property.PropertyType) && NeedsNormalizer(property.PropertyType, visiting)) ||
+      (property.PropertyType.IsGenericType &&
+        property.PropertyType.GetGenericTypeDefinition() == typeof(List<>) &&
+        IsRequestType(property.PropertyType.GetGenericArguments()[0]) &&
+        NeedsNormalizer(property.PropertyType.GetGenericArguments()[0], visiting))
+    );
+  }
+
+  private static bool IsRequestType(Type type)
+  {
+    return type.Namespace?.StartsWith("api.Requests", StringComparison.Ordinal) == true;
   }
 
   private static bool IsWritableStringProperty(PropertyInfo property)
