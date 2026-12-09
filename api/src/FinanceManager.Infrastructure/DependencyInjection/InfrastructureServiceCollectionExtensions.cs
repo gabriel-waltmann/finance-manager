@@ -3,8 +3,10 @@ using api.Helpers.Database;
 using api.Models.Database;
 using api.Settings;
 using FinanceManager.Application.Abstractions.Persistence;
+using FinanceManager.Application.Abstractions.Statements;
 using FinanceManager.Infrastructure.Persistence.Investments;
 using FinanceManager.Infrastructure.Persistence.Transactions;
+using FinanceManager.Infrastructure.Statements;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,6 +34,7 @@ public static class InfrastructureServiceCollectionExtensions
     services.AddScoped<IInvestmentRepository, InvestmentRepository>();
     services.AddScoped<IInvestmentReadRepository, InvestmentReadRepository>();
     services.AddScoped<IUnitOfWork, EfUnitOfWork>();
+    services.AddSingleton<IStatementParser, NubankCustodyStatementParser>();
 
     AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
     return services;

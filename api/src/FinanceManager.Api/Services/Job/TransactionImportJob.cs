@@ -17,6 +17,7 @@ using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using DatabaseContext = api.Models.Database.DatabaseContext;
+using FinanceManager.Infrastructure.Parsing;
 
 namespace api.Services.Job;
 
@@ -261,7 +262,7 @@ public class TransactionImportJob(
     {
       Date = DateTime.ParseExact(record.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture),
       Title = record.Title,
-      Amount = NormalizeCreditCardAmount(ParseAmount(record.Amount))
+      Amount = NormalizeCreditCardAmount(PtBrAmountParser.Parse(record.Amount))
     };
   }
 
@@ -271,24 +272,8 @@ public class TransactionImportJob(
     {
       Date = DateTime.ParseExact(record.Data, "dd/MM/yyyy", CultureInfo.InvariantCulture),
       Title = record.Descricao,
-      Amount = ParseAmount(record.Valor)
+      Amount = PtBrAmountParser.Parse(record.Valor)
     };
-  }
-
-  private static decimal ParseAmount(string amount)
-  {
-    var normalized = amount.Trim();
-
-    if (normalized.StartsWith("-", StringComparison.Ordinal))
-    {
-      normalized = $"-{normalized[1..].TrimStart()}";
-    }
-
-    var culture = normalized.Contains(',')
-      ? new CultureInfo("pt-BR")
-      : CultureInfo.InvariantCulture;
-
-    return decimal.Parse(normalized, NumberStyles.Number, culture);
   }
 
   private static decimal NormalizeCreditCardAmount(decimal amount)
