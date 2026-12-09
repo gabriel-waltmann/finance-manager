@@ -239,7 +239,7 @@ The parser exposes internal methods for the two halves, `ExtractLines(byte[])` a
 
 ### Matching rows to investments
 
-Each row is matched to an active investment by ticker, then by type and name (case-insensitive). Preview rows have this shape:
+Each row is matched to an active investment at the same institution (always Nubank for parsed rows) by ticker, then by type and name. All comparisons ignore case, so a holding with the same ticker at another broker is never overwritten. Preview rows have this shape:
 
 ```json
 {

@@ -44,6 +44,24 @@ public sealed partial class NubankCustodyStatementParser : IStatementParser
 
   internal ParsedStatement ParseLines(IReadOnlyList<IReadOnlyList<string>> pages)
   {
+    try
+    {
+      return ParseLinesCore(pages);
+    }
+    catch (StatementNotRecognizedException)
+    {
+      throw;
+    }
+    catch (Exception)
+    {
+      // Parse errors (an impossible date, an oversized number) quote the statement's
+      // text in their message, so they are replaced, not wrapped, to keep it out of logs.
+      throw new StatementNotRecognizedException();
+    }
+  }
+
+  private static ParsedStatement ParseLinesCore(IReadOnlyList<IReadOnlyList<string>> pages)
+  {
     var date = ReadStatementDate(pages);
     var rows = new List<StatementRow>();
     var summary = new Dictionary<string, Totals>();

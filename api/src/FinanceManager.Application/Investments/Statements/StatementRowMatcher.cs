@@ -4,16 +4,22 @@ namespace FinanceManager.Application.Investments.Statements;
 
 public static class StatementRowMatcher
 {
-  // Matches by ticker first, then by type and name. Both ignore case.
+  // Matches, within the row's institution, by ticker first, then by type and name. All ignore case.
   // Deleted investments never match, so re-importing creates a new one.
   public static Investment? Match(
     InvestmentType type,
     string name,
     string? ticker,
+    string institution,
     IReadOnlyList<Investment> candidates
   )
   {
-    var active = candidates.Where(candidate => !candidate.IsDeleted).ToList();
+    // A holding at another broker is a different investment, even with the same ticker.
+    var active = candidates
+      .Where(candidate =>
+        !candidate.IsDeleted &&
+        string.Equals(candidate.Institution, institution.Trim(), StringComparison.OrdinalIgnoreCase))
+      .ToList();
 
     if (!string.IsNullOrWhiteSpace(ticker))
     {

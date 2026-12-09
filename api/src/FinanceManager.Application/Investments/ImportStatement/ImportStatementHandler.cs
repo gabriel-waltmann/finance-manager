@@ -33,7 +33,7 @@ public sealed class ImportStatementHandler(
         ? candidates.FirstOrDefault(candidate => candidate.Id == matchedId)
           ?? throw new InvestmentNotFoundException()
         // Matching again protects against a stale preview creating a duplicate.
-        : StatementRowMatcher.Match(row.Type, row.Name, row.Ticker, candidates)
+        : StatementRowMatcher.Match(row.Type, row.Name, row.Ticker, row.Institution, candidates)
           ?? Create(row, now, candidates);
 
       // A second row for the same investment would add a second balance for the

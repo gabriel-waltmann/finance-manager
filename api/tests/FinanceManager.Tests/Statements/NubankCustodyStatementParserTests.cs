@@ -150,6 +150,31 @@ public sealed class NubankCustodyStatementParserTests
   }
 
   [Fact]
+  public void Impossible_statement_date_throws_statement_not_recognized()
+  {
+    var pages = NubankCustodyFixture.Pages();
+    foreach (var page in pages)
+    {
+      page[0] = "Extrato de Custódia Custódia em: 31/02/2026";
+    }
+
+    Assert.Throws<StatementNotRecognizedException>(() => Parse(pages));
+  }
+
+  [Fact]
+  public void Oversized_amount_throws_statement_not_recognized()
+  {
+    var pages = NubankCustodyFixture.Pages();
+    Replace(
+      pages,
+      "RDB Resgate Imediato Nubank 300,00 2,00 0,10 297,90 No mesmo dia",
+      "RDB Resgate Imediato Nubank 300,00 2,00 0,10 297,90 Até 99999999999 dias"
+    );
+
+    Assert.Throws<StatementNotRecognizedException>(() => Parse(pages));
+  }
+
+  [Fact]
   public void Parse_rejects_bytes_that_are_not_a_pdf()
   {
     Assert.Throws<StatementNotRecognizedException>(() => Parser.Parse([1, 2, 3]));

@@ -33,7 +33,7 @@ public sealed class PreviewStatementHandler(
     var investments = await repository.ListActiveAsync(cancellationToken);
     var rows = statement.Rows
       .Select(row => new StatementPreviewRow(
-        StatementRowMatcher.Match(row.Type, row.Name, row.Ticker, investments)?.Id,
+        StatementRowMatcher.Match(row.Type, row.Name, row.Ticker, row.Institution, investments)?.Id,
         row
       ))
       .ToList();
