@@ -5,6 +5,7 @@ import PersonView from '../views/person/index.vue'
 import ImportsView from '../views/imports/index.vue'
 import CategoryView from '../views/category/index.vue'
 import AutoAssignView from '../views/auto-assign/index.vue'
+import WalletView from '../views/wallet/index.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -13,6 +14,11 @@ const router = createRouter({
       path: '/',
       name: 'dashboard',
       component: DashboardView,
+    },
+    {
+      path: '/wallet',
+      name: 'wallet',
+      component: WalletView,
     },
     {
       path: '/transactions',

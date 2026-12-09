@@ -50,3 +50,10 @@ export function displayBRLCurrency(value: number): string {
     currency: 'BRL',
   }).format(value)
 }
+
+export function displayPercent(value: number): string {
+  return `${new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(value)}%`
+}

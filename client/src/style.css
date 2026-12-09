@@ -31,6 +31,12 @@
   --color-neutral-fill-hover: var(--color-stone-700);
   --color-on-neutral-fill: var(--color-white);
   --color-overlay: color-mix(in oklab, var(--color-stone-950) 40%, transparent);
+  /* Categorical data colors, validated for color-vision deficiency against the light surface. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-series-4: #f2a600;
+  --color-series-5: #ee7fac;
 }
 
 .dark {
@@ -58,6 +64,12 @@
   --color-neutral-fill-hover: var(--color-stone-600);
   --color-on-neutral-fill: var(--color-white);
   --color-overlay: color-mix(in oklab, var(--color-black) 60%, transparent);
+  /* Dark-mode steps of the same hues, validated against the stone-900 surface. */
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
 }
 
 :root {

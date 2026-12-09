@@ -1,8 +1,14 @@
 <script setup lang="ts">
-defineProps<{
-  open: boolean
-  title: string
-}>()
+withDefaults(
+  defineProps<{
+    open: boolean
+    size?: 'md' | 'xl'
+    title: string
+  }>(),
+  {
+    size: 'md',
+  },
+)
 
 defineEmits<{
   close: []
@@ -18,7 +24,8 @@ defineEmits<{
       @mousedown.self="$emit('close')"
     >
       <section
-        class="w-full max-w-xl rounded-lg border border-line bg-surface shadow-xl"
+        class="max-h-[calc(100dvh-3rem)] w-full overflow-y-auto rounded-lg border border-line bg-surface shadow-xl"
+        :class="size === 'xl' ? 'max-w-5xl' : 'max-w-xl'"
         role="dialog"
         aria-modal="true"
         :aria-label="title"

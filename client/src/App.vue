@@ -6,6 +6,7 @@ import ToastHost from './components/toasts/HostToast.vue'
 
 const navItems = [
   { to: '/', label: 'Dashboard' },
+  { to: '/wallet', label: 'Wallet' },
   { to: '/transactions', label: 'Transactions' },
   { to: '/imports', label: 'Imports' },
   { to: '/auto-assign', label: 'Auto assign' },

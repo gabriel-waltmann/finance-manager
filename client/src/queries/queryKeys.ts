@@ -16,6 +16,7 @@ export const financeKeys = {
   dashboard: (params: DashboardParams) => [...financeKeys.dashboards(), params] as const,
   transactions: () => [...financeKeys.all, 'transactions'] as const,
   transactionList: (params: ListTransactionParams) => [...financeKeys.transactions(), params] as const,
+  investments: () => [...financeKeys.all, 'investments'] as const,
   imports: () => [...financeKeys.all, 'transaction-imports'] as const,
   importList: (params: ListTransactionImportParams) => [...financeKeys.imports(), params] as const,
   assignmentMutations: () => [...financeKeys.all, 'assignment-mutation'] as const,
