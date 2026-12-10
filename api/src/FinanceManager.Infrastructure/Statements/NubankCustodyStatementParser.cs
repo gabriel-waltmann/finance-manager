@@ -139,7 +139,7 @@ public sealed partial class NubankCustodyStatementParser : IStatementParser
           }
 
           rows.Add(new StatementRow(
-            InvestmentType.Caixinha,
+            InvestmentType.Cdb,
             boxName!,
             null,
             Institution,
@@ -343,7 +343,7 @@ public sealed partial class NubankCustodyStatementParser : IStatementParser
       throw new StatementNotRecognizedException();
     }
 
-    CheckSection(rows.Where(row => row.Type == InvestmentType.Caixinha), summary.GetValueOrDefault(CaixinhaSection));
+    CheckSection(rows.Where(row => row.Type == InvestmentType.Cdb), summary.GetValueOrDefault(CaixinhaSection));
     CheckSection(rows.Where(row => row.Type == InvestmentType.TesouroDireto), summary.GetValueOrDefault(TesouroSection));
     CheckSection(
       rows.Where(row => row.Type is InvestmentType.Fii or InvestmentType.Stock or InvestmentType.Other),

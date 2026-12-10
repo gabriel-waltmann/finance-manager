@@ -6,7 +6,7 @@ import type {
 } from '@/entities/InvestmentEntity'
 
 export const INVESTMENT_TYPE_LABELS: Record<InvestmentType, string> = {
-  Caixinha: 'Caixinha',
+  Cdb: 'CDB',
   TesouroDireto: 'Tesouro Direto',
   Stock: 'Stock',
   Fii: 'FII',
@@ -15,7 +15,7 @@ export const INVESTMENT_TYPE_LABELS: Record<InvestmentType, string> = {
 
 // Fixed slot per type (INVESTMENT_TYPES order), so a color never moves when a type is absent.
 export const INVESTMENT_TYPE_COLORS: Record<InvestmentType, string> = {
-  Caixinha: 'bg-series-1',
+  Cdb: 'bg-series-1',
   TesouroDireto: 'bg-series-2',
   Stock: 'bg-series-3',
   Fii: 'bg-series-4',
@@ -51,7 +51,7 @@ const ALL_FIELDS: PositionFieldVisibility = {
 }
 
 const FIELDS_BY_TYPE: Record<InvestmentType, PositionFieldVisibility> = {
-  Caixinha: {
+  Cdb: {
     ticker: false,
     maturity: false,
     quantity: false,

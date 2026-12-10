@@ -170,7 +170,7 @@ public class InvestmentRequestValidatorTests
         new ImportStatementRowRequest
         {
           MatchedInvestmentId = Guid.Empty,
-          Type = InvestmentType.Caixinha,
+          Type = InvestmentType.Cdb,
           Name = "",
           Institution = "Nubank",
           LiquidityDays = 0,

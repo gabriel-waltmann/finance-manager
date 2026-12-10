@@ -147,7 +147,7 @@ public sealed class InvestmentContractTests
       [
         new ImportStatementRowRequest
         {
-          Type = InvestmentType.Caixinha,
+          Type = InvestmentType.Cdb,
           Name = "Reserva",
           Institution = "Nubank",
           Position = new PositionValuesRequest { GrossBalance = 1m }

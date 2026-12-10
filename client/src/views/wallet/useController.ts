@@ -127,7 +127,7 @@ export function useController() {
   const formOpen = ref(false)
   const editing = ref<WalletItemEntity | null>(null)
   const form = reactive({
-    type: 'Caixinha' as InvestmentType,
+    type: 'Cdb' as InvestmentType,
     name: '',
     ticker: '',
     institution: '',
@@ -148,7 +148,7 @@ export function useController() {
   function openCreateForm() {
     editing.value = null
     Object.assign(form, {
-      type: 'Caixinha',
+      type: 'Cdb',
       name: '',
       ticker: '',
       institution: '',

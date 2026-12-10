@@ -78,7 +78,7 @@ public sealed class InvestmentPersistenceTests
   public async Task Read_repository_returns_latest_position_and_skips_deleted()
   {
     var a = NewInvestment(InvestmentType.Fii, "Fund A", "ABCD11");
-    var b = NewInvestment(InvestmentType.Caixinha, "Box B");
+    var b = NewInvestment(InvestmentType.Cdb, "Box B");
     var c = NewInvestment(InvestmentType.Stock, "Deleted C");
     c.Delete(Now);
 

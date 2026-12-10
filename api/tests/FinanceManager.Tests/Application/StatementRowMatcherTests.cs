@@ -27,9 +27,9 @@ public sealed class StatementRowMatcherTests
   [Fact]
   public void Falls_back_to_type_and_name_ignoring_case()
   {
-    var box = Candidate(InvestmentType.Caixinha, "Reserva");
+    var box = Candidate(InvestmentType.Cdb, "Reserva");
 
-    Assert.Same(box, StatementRowMatcher.Match(InvestmentType.Caixinha, "RESERVA", null, "nubank", [box]));
+    Assert.Same(box, StatementRowMatcher.Match(InvestmentType.Cdb, "RESERVA", null, "nubank", [box]));
     Assert.Null(StatementRowMatcher.Match(InvestmentType.Other, "Reserva", null, "Nubank", [box]));
   }
 

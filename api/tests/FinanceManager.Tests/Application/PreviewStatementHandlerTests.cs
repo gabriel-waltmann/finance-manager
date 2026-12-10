@@ -31,7 +31,7 @@ public sealed class PreviewStatementHandlerTests
       Result = new ParsedStatement(StatementDate, [
         new StatementRow(InvestmentType.Fii, "Fundo Exemplo Renda", "ABCD11", "Nubank", null, 2,
           new PositionValues(10m, null, 95.40m, 0m, 0m, 0m)),
-        new StatementRow(InvestmentType.Caixinha, "Reserva", null, "Nubank", null, 0,
+        new StatementRow(InvestmentType.Cdb, "Reserva", null, "Nubank", null, 0,
           new PositionValues(null, null, 1000m, 10m, 0m, 0m))
       ])
     };

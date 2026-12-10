@@ -26,11 +26,11 @@ public sealed class NubankCustodyStatementParserTests
     Assert.Collection(
       statement.Rows,
       row => Assert.Equal(
-        new StatementRow(InvestmentType.Caixinha, "Reserva", null, "Nubank", null, 0,
+        new StatementRow(InvestmentType.Cdb, "Reserva", null, "Nubank", null, 0,
           new PositionValues(null, null, 1000.00m, 10.00m, 0m, 0m)),
         row),
       row => Assert.Equal(
-        new StatementRow(InvestmentType.Caixinha, "Viagem", null, "Nubank", null, 0,
+        new StatementRow(InvestmentType.Cdb, "Viagem", null, "Nubank", null, 0,
           new PositionValues(null, null, 300.00m, 2.00m, 0.10m, 0m)),
         row),
       row => Assert.Equal(

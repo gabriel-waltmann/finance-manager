@@ -6,7 +6,7 @@ The statement groups holdings into three sections, each with different columns:
 
 | Section | Holding types | Columns |
 | --- | --- | --- |
-| Caixinhas | RDB boxes | Issuer, gross, IR, IOF, net, liquidity |
+| Caixinhas (imported as type `Cdb`) | RDB boxes | Issuer, gross, IR, IOF, net, liquidity |
 | Tesouro Direto | Government bonds | Maturity, quantity, invested amount, gross, IR, IOF, B3 fee, net, liquidity |
 | Bolsa de Valores | FIIs and Brazilian stocks | Issuer and ticker, quantity, gross, liquidity |
 
@@ -19,7 +19,7 @@ A statement is a snapshot. The wallet therefore separates the holding itself fro
 | Column | Type | Notes |
 | --- | --- | --- |
 | `id` | `uuid` | Application-generated. |
-| `type` | `text` | `Caixinha`, `TesouroDireto`, `Stock`, `Fii`, or `Other`. Stored as a string with `HasConversion<string>()`. |
+| `type` | `text` | `Cdb`, `TesouroDireto`, `Stock`, `Fii`, or `Other`. Stored as a string with `HasConversion<string>()`. |
 | `name` | `text` | Box name, bond title, or issuer name. Required. |
 | `ticker` | `text` | Optional, for example `MXRF11`. Stored uppercase. |
 | `institution` | `text` | The broker or bank, for example `Nubank`. Required. |
@@ -177,7 +177,7 @@ The page components are:
 
   | Type | Ticker | Maturity | Quantity | Invested | IR | IOF | Fees |
   | --- | --- | --- | --- | --- | --- | --- | --- |
-  | Caixinha | – | – | – | – | ✓ | ✓ | – |
+  | CDB | – | – | – | – | ✓ | ✓ | – |
   | Tesouro Direto | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
   | Stock, FII | ✓ | – | ✓ | – | – | – | – |
   | Other | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -186,7 +186,7 @@ The page components are:
 - **`PositionFormDialog.vue`**: records a balance for a date, pre-filled with the latest values.
 - **`StatementReviewDialog.vue`**: reviews an imported statement before it is saved. It opens from the "Import statement" button. Step 1 reads the PDF; a `422` shows the API message and keeps the dialog on that step. Step 2 lists every row with an "Include" checkbox, a **New** or **Matched** pill, editable quantity, gross, IR, IOF, and fees (by type, as in the table above), and the calculated net. "Import N rows" sends only the included rows.
 
-The allocation colors are `--color-series-1..5` in `style.css`, assigned in `InvestmentType` order (Caixinha, Tesouro Direto, Stock, FII, Other). The light values were checked against white and the dark values against stone-900.
+The allocation colors are `--color-series-1..5` in `style.css`, assigned in `InvestmentType` order (CDB, Tesouro Direto, Stock, FII, Other). The light values were checked against white and the dark values against stone-900.
 
 ## Statement import
 
@@ -226,7 +226,7 @@ The parser uses PdfPig (NuGet package `PdfPig`, namespace `UglyToad.PdfPig`), a 
 1. **Lines.** Words are grouped into lines by their vertical position (a 2-point tolerance on the word's bottom edge) and sorted left to right. On every page, every line up to and including the CPF line (`000.000.000-00` pattern) is dropped, which removes the title, the holder's name, and the CPF. Everything from the line that starts with `DOCUMENTO VALIDADO` to the end of the page is also dropped. A section that continues on the next page therefore parses as one section.
 2. **Statement date.** Read with `Custódia em: (\d{2}/\d{2}/\d{4})`.
 3. **Sections.** A small state machine switches on the section headings:
-   - `Caixinha "<name>"` starts a Caixinha row group, type `Caixinha`. A box holds exactly one row (4 amounts: gross, IR, IOF, net). A second row in the same box is rejected, because its name could only be guessed.
+   - `Caixinha "<name>"` starts a Caixinha row group, type `Cdb`. A box holds exactly one row (4 amounts: gross, IR, IOF, net). A second row in the same box is rejected, because its name could only be guessed.
    - `Custódia em Tesouro Direto` starts Tesouro rows, type `TesouroDireto`. A row is a maturity date and 7 amounts (quantity, invested, gross, IR, IOF, B3 fee, net). The bond name wraps around the row: text lines above it are the name ("Tesouro IPCA+"), and a year-only line just below it ("2029") is appended, giving "Tesouro IPCA+ 2029".
    - `Custódia em Bolsa de Valores` starts exchange rows. `Fundo Imobiliário (FII)` maps to `Fii` and `Ação brasileira` maps to `Stock`. The ticker is read with `\(([A-Z]{4}\d{1,2})\)`.
    - A line whose first word is `Total` ends the current section. Text after it, such as the `* Deságio` footnote, is ignored.

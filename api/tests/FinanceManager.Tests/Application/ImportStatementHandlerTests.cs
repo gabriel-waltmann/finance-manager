@@ -27,7 +27,7 @@ public sealed class ImportStatementHandlerTests
   );
 
   private static ImportStatementRow BoxRow(Guid? matched = null, decimal gross = 1000m) => new(
-    matched, InvestmentType.Caixinha, "Reserva", null, "Nubank", null, 0,
+    matched, InvestmentType.Cdb, "Reserva", null, "Nubank", null, 0,
     new PositionValues(null, null, gross, 10m, 0m, 0m)
   );
 
@@ -56,7 +56,7 @@ public sealed class ImportStatementHandlerTests
       new ImportStatementCommand(_fileId, StatementDate, [FundRow(), BoxRow()])
     );
     var fundId = _repository.Investments.Single(item => item.Type == InvestmentType.Fii).Id;
-    var boxId = _repository.Investments.Single(item => item.Type == InvestmentType.Caixinha).Id;
+    var boxId = _repository.Investments.Single(item => item.Type == InvestmentType.Cdb).Id;
 
     await CreateHandler().ExecuteAsync(new ImportStatementCommand(
       _fileId,

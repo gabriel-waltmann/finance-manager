@@ -2,7 +2,7 @@ namespace FinanceManager.Domain.Investments;
 
 public enum InvestmentType
 {
-  Caixinha,
+  Cdb,
   TesouroDireto,
   Stock,
   Fii,

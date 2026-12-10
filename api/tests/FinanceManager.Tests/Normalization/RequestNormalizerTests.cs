@@ -153,7 +153,7 @@ public class RequestNormalizerTests
     };
     var update = new UpdateInvestmentRequest
     {
-      Type = InvestmentType.Caixinha,
+      Type = InvestmentType.Cdb,
       Name = " Reserva ",
       Ticker = "   ",
       Institution = " Nubank ",
