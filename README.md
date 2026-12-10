@@ -24,6 +24,11 @@ The API container configuration is stored in `api/.env.docker`. These values are
 
 Use `docker compose down` to stop the environment. Add `-v` only when you also want to remove the database, queue, and development dependency volumes.
 
+### Import files
+
+- `examples/`: mock samples of every file the app receives (tracked by git). See [examples/README.md](./examples/README.md).
+- `imports/`: put your real bank files here before importing them. This folder is git-ignored, so its files are never committed.
+
 ### Functional Requirements
 - [X] GET /transactions should return a list of Transaction
 - [ ] GET /transactions?date=2026-03-27 should return a list of Transaction by date

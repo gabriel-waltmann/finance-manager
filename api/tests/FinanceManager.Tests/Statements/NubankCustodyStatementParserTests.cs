@@ -181,17 +181,23 @@ public sealed class NubankCustodyStatementParserTests
   }
 
   [Fact]
-  public void Parses_local_example_statement_when_present()
+  public void Parses_the_mock_example_statement()
   {
-    var directory = new DirectoryInfo(AppContext.BaseDirectory);
-    while (directory is not null && !Directory.Exists(Path.Combine(directory.FullName, "api")))
-    {
-      directory = directory.Parent;
-    }
+    var path = Path.Combine(RepositoryFolder("examples"), "nubank-extrato-de-custodia.pdf");
 
-    var examples = directory is null ? null : Path.Combine(directory.FullName, "examples");
-    var path = examples is not null && Directory.Exists(examples)
-      ? Directory.GetFiles(examples, "Nubank_Extrato_de_Custodia_*.pdf").FirstOrDefault()
+    var statement = Parser.Parse(File.ReadAllBytes(path));
+
+    var expected = Parse(NubankCustodyFixture.Pages());
+    Assert.Equal(expected.Date, statement.Date);
+    Assert.Equal(expected.Rows, statement.Rows);
+  }
+
+  [Fact]
+  public void Parses_local_import_statement_when_present()
+  {
+    var imports = RepositoryFolder("imports");
+    var path = Directory.Exists(imports)
+      ? Directory.GetFiles(imports, "Nubank_Extrato_de_Custodia_*.pdf").FirstOrDefault()
       : null;
     if (path is null)
     {
@@ -201,5 +207,17 @@ public sealed class NubankCustodyStatementParserTests
     var statement = Parser.Parse(File.ReadAllBytes(path));
 
     Assert.NotEmpty(statement.Rows);
+  }
+
+  private static string RepositoryFolder(string name)
+  {
+    var directory = new DirectoryInfo(AppContext.BaseDirectory);
+    while (directory is not null && !Directory.Exists(Path.Combine(directory.FullName, "api")))
+    {
+      directory = directory.Parent;
+    }
+
+    Assert.NotNull(directory);
+    return Path.Combine(directory.FullName, name);
   }
 }

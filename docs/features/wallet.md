@@ -275,7 +275,7 @@ A custody statement contains the account holder's name, CPF, address, email, and
 - The parser reads only the custody tables and ignores the identity block.
 - The PDF's text is never logged.
 - Stored statement bytes are part of the database, so database backups must be treated as sensitive.
-- Real statements must never be committed. The `examples/` folder is already listed in `.gitignore`.
+- Real statements must never be committed. Put them in `imports/`, which is listed in `.gitignore`. The tracked `examples/` folder holds only mock files.
 - The parser test fixture uses made-up personal data.
 
 ## Tests
@@ -293,7 +293,7 @@ A custody statement contains the account holder's name, CPF, address, email, and
 | `Validators/UploadTransactionRequestValidatorTests.cs` | `NubankCustody` is rejected on the CSV upload. |
 | `Controllers/InvestmentContractTests.cs` | String enum JSON, timestamp names, routes, and status mapping (201, 404, 200, 422). |
 | `Normalization/RequestNormalizerTests.cs` | Investment and import-row normalization; nested request rows count as needing a normalizer. |
-| `Statements/NubankCustodyStatementParserTests.cs` | All rows and types from the fixture, the Tesouro name joined across two lines, tickers, totals mismatch, page breaks inside a section, the notes page, one row per box, unknown liquidity, non-PDF bytes. A local smoke test also parses `examples/Nubank_Extrato_de_Custodia_*.pdf` when it exists; it never prints values. |
+| `Statements/NubankCustodyStatementParserTests.cs` | All rows and types from the fixture, the Tesouro name joined across two lines, tickers, totals mismatch, page breaks inside a section, the notes page, one row per box, unknown liquidity, non-PDF bytes. It also parses the mock `examples/nubank-extrato-de-custodia.pdf` and checks it matches the fixture. A local smoke test parses `imports/Nubank_Extrato_de_Custodia_*.pdf` when it exists; it never prints values. |
 | `Parsing/PtBrAmountParserTests.cs` | pt-BR and invariant amounts. |
 
 ## Verification

@@ -217,6 +217,7 @@ FakesAssemblies/
 .env.staging
 .env.local
 
-examples
+# Real bank files to import (mock samples live in examples/)
+imports/
 
 .claude
