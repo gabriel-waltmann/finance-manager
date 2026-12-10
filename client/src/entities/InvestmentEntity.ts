@@ -1,6 +1,6 @@
 import type { Id, TimestampedEntity } from './Entity'
 
-export type InvestmentType = 'Cdb' | 'TesouroDireto' | 'Stock' | 'Fii' | 'Other'
+export type InvestmentType = 'Cdb' | 'TesouroDireto' | 'Stock' | 'Fii' | 'Other' | 'Crypto'
 
 // Display and color order. A type keeps its slot even when it has no holdings.
 export const INVESTMENT_TYPES: InvestmentType[] = [
@@ -9,6 +9,7 @@ export const INVESTMENT_TYPES: InvestmentType[] = [
   'Stock',
   'Fii',
   'Other',
+  'Crypto',
 ]
 
 export interface InvestmentEntity extends TimestampedEntity {

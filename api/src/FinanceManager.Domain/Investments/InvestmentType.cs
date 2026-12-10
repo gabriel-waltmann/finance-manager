@@ -6,5 +6,6 @@ public enum InvestmentType
   TesouroDireto,
   Stock,
   Fii,
-  Other
+  Other,
+  Crypto
 }

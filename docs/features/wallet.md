@@ -19,7 +19,7 @@ A statement is a snapshot. The wallet therefore separates the holding itself fro
 | Column | Type | Notes |
 | --- | --- | --- |
 | `id` | `uuid` | Application-generated. |
-| `type` | `text` | `Cdb`, `TesouroDireto`, `Stock`, `Fii`, or `Other`. Stored as a string with `HasConversion<string>()`. |
+| `type` | `text` | `Cdb`, `TesouroDireto`, `Stock`, `Fii`, `Other`, or `Crypto`. Stored as a string with `HasConversion<string>()`. |
 | `name` | `text` | Box name, bond title, or issuer name. Required. |
 | `ticker` | `text` | Optional, for example `MXRF11`. Stored uppercase. |
 | `institution` | `text` | The broker or bank, for example `Nubank`. Required. |
@@ -159,7 +159,7 @@ The page components are:
 
 - **`WalletSummaryCards.vue`**: three totals: gross, estimated taxes (IR + IOF + fees), and net.
 - **`WalletAllocation.vue`**: the split of the net total by investment type. It is a thin segmented bar above a list. Each row has a color swatch, the type, the amount, and the percentage.
-  - Each type always keeps the same color. The colors come from new `--color-series-1..5` tokens in `style.css`, with separate dark-mode values, validated for color-vision deficiency.
+  - Each type always keeps the same color. The colors come from `--color-series-1..6` tokens in `style.css`, with separate dark-mode values, validated for color-vision deficiency.
   - Each segment shows a tooltip on hover and focus.
 - **`WalletTable.vue`**, built on `DataTable`. `GET /investments` returns the whole wallet, so this table is not paged: it is the one documented exception to the infinite-loading standard. Columns:
   - name, with the ticker below it
@@ -181,12 +181,15 @@ The page components are:
   | Tesouro Direto | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
   | Stock, FII | ✓ | – | ✓ | – | – | – | – |
   | Other | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+  | Crypto | ✓ | – | ✓ | ✓ | – | – | – |
 
   Hidden amounts are sent as `0`, and a hidden quantity, invested amount, ticker, or maturity as `null`. When creating, the dialog also collects an optional first balance (sent only when a gross balance is entered) and shows the calculated net balance read-only.
 - **`PositionFormDialog.vue`**: records a balance for a date, pre-filled with the latest values.
 - **`StatementReviewDialog.vue`**: reviews an imported statement before it is saved. It opens from the "Import statement" button. Step 1 reads the PDF; a `422` shows the API message and keeps the dialog on that step. Step 2 lists every row with an "Include" checkbox, a **New** or **Matched** pill, editable quantity, gross, IR, IOF, and fees (by type, as in the table above), and the calculated net. "Import N rows" sends only the included rows.
 
-The allocation colors are `--color-series-1..5` in `style.css`, assigned in `InvestmentType` order (CDB, Tesouro Direto, Stock, FII, Other). The light values were checked against white and the dark values against stone-900.
+The allocation colors are `--color-series-1..6` in `style.css`, assigned in `InvestmentType` order (CDB, Tesouro Direto, Stock, FII, Other, Crypto). That order also sets which segments sit next to each other in the bar, and it is part of the color-vision check: Crypto must stay after Other, because the dark yellow (FII) next to the green fails it. The light values were checked against white and the dark values against stone-900.
+
+Crypto holdings, such as Bitcoin at Mercado Bitcoin, are entered by hand from the broker's balance screen. Mercado Bitcoin statements are not imported.
 
 ## Statement import
 

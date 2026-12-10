@@ -37,6 +37,7 @@
   --color-series-3: #00b894;
   --color-series-4: #f2a600;
   --color-series-5: #ee7fac;
+  --color-series-6: #008a17;
 }
 
 .dark {
@@ -70,6 +71,7 @@
   --color-series-3: #00a888;
   --color-series-4: #d28e05;
   --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
 }
 
 :root {

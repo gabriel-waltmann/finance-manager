@@ -11,6 +11,7 @@ export const INVESTMENT_TYPE_LABELS: Record<InvestmentType, string> = {
   Stock: 'Stock',
   Fii: 'FII',
   Other: 'Other',
+  Crypto: 'Crypto',
 }
 
 // Fixed slot per type (INVESTMENT_TYPES order), so a color never moves when a type is absent.
@@ -20,6 +21,7 @@ export const INVESTMENT_TYPE_COLORS: Record<InvestmentType, string> = {
   Stock: 'bg-series-3',
   Fii: 'bg-series-4',
   Other: 'bg-series-5',
+  Crypto: 'bg-series-6',
 }
 
 export interface AllocationItem {
@@ -80,6 +82,15 @@ const FIELDS_BY_TYPE: Record<InvestmentType, PositionFieldVisibility> = {
     fees: false,
   },
   Other: ALL_FIELDS,
+  Crypto: {
+    ticker: true,
+    maturity: false,
+    quantity: true,
+    investedAmount: true,
+    incomeTax: false,
+    iof: false,
+    fees: false,
+  },
 }
 
 export function positionFieldsFor(type: InvestmentType): PositionFieldVisibility {

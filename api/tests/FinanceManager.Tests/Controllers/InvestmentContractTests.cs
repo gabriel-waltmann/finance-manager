@@ -53,6 +53,29 @@ public sealed class InvestmentContractTests
   }
 
   [Fact]
+  public void Crypto_type_round_trips_as_string()
+  {
+    var request = JsonSerializer.Deserialize<CreateInvestmentRequest>(
+      """{"type":"Crypto","name":"Bitcoin","ticker":"BTC","institution":"Mercado Bitcoin","liquidityDays":0}""",
+      Web
+    );
+    var json = JsonSerializer.Serialize(new InvestmentResponse
+    {
+      Id = Guid.NewGuid(),
+      Type = InvestmentType.Crypto,
+      Name = "Bitcoin",
+      Ticker = "BTC",
+      Institution = "Mercado Bitcoin",
+      MaturityDate = null,
+      LiquidityDays = 0,
+      CreatedAt = DateTime.UtcNow
+    }, Web);
+
+    Assert.Equal(InvestmentType.Crypto, request!.Type);
+    Assert.Contains("\"type\":\"Crypto\"", json);
+  }
+
+  [Fact]
   public async Task Investment_controllers_map_statuses()
   {
     await using var context = new DatabaseContext(

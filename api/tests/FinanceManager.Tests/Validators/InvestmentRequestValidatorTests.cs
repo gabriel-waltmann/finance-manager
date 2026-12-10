@@ -42,6 +42,21 @@ public class InvestmentRequestValidatorTests
   }
 
   [Fact]
+  public void Create_accepts_a_crypto_holding_with_eight_decimal_quantity()
+  {
+    var request = SpecExample();
+    request.Type = InvestmentType.Crypto;
+    request.Name = "Bitcoin";
+    request.Ticker = "BTC";
+    request.Institution = "Mercado Bitcoin";
+    request.LiquidityDays = 0;
+    request.Position!.Quantity = 0.00557591m;
+    request.Position.GrossBalance = 1533.48m;
+
+    Validate(request).ShouldNotHaveAnyValidationErrors();
+  }
+
+  [Fact]
   public void Create_rejects_negative_amounts()
   {
     var gross = SpecExample();
