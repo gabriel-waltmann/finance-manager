@@ -93,6 +93,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
     options.InvalidModelStateResponseFactory = ValidationProblemDetailsFactory.Create;
 });
 builder.Services.AddControllers().AddRequestNormalization();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -109,5 +110,6 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await app.RunAsync();
